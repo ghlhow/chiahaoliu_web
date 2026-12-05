@@ -1,0 +1,11 @@
+# Raw rescued Base64 HTML imports (already extracted to assets/works/*/web/)
+imports/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+.vscode/
+.idea/

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   ChiaHao Liu Portfolio — Design Tokens & 6-Palette Theme System
+   Marmoset Toolbag / Braun / Leica / Grading Suite Aesthetic
+   ========================================================================== */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --container-max: 1280px;
+  --header-h: 64px;
+  --chap-h: 44px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Warm Bronze — Default */
+[data-theme="warm-bronze"],
+:root {
+  --site-bg: #0B0C0F;
+  --site-surface: #13151B;
+  --site-surface-2: #1A1D26;
+  --site-nav-bg: rgba(11, 12, 15, 0.88);
+  --site-border: rgba(255, 255, 255, 0.09);
+  --site-border-strong: rgba(255, 255, 255, 0.20);
+  --site-ink: #F3F0EA;
+  --site-ink-muted: #9A9EA9;
+  --site-ink-dim: #686D7A;
+  --site-accent: #CFA87C;
+  --site-accent-hover: #E2BE95;
+  --site-accent-soft: rgba(207, 168, 124, 0.14);
+  --site-accent-ink: #0E0F12;
+  --site-hero-accent: #CFA87C;
+  --site-tag-bg: rgba(255, 255, 255, 0.05);
+  --site-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* 2. Gallery Light */
+[data-theme="light"] {
+  --site-bg: #F4F2ED;
+  --site-surface: #FFFFFF;
+  --site-surface-2: #EAE6DD;
+  --site-nav-bg: rgba(244, 242, 237, 0.92);
+  --site-border: rgba(16, 18, 24, 0.10);
+  --site-border-strong: rgba(16, 18, 24, 0.22);
+  --site-ink: #14161B;
+  --site-ink-muted: #565B68;
+  --site-ink-dim: #7C818F;
+  --site-accent: #9E6B38;
+  --site-accent-hover: #825529;
+  --site-accent-soft: rgba(158, 107, 56, 0.11);
+  --site-accent-ink: #FFFFFF;
+  --site-hero-accent: #DFB78A;
+  --site-tag-bg: rgba(16, 18, 24, 0.055);
+  --site-shadow: 0 20px 50px rgba(16, 18, 24, 0.11);
+}
