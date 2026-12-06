@@ -59,7 +59,6 @@
 
           <nav class="nav-links" aria-label="Primary Navigation">
             <a href="index.html#sec-works" class="${active === "home" || active === "work" ? "is-active" : ""}" data-i18n="nav_works"></a>
-            <a href="index.html#sec-capabilities" data-i18n="nav_capabilities"></a>
             <a href="resume.html" class="${active === "resume" ? "is-active" : ""}" data-i18n="nav_resume"></a>
             <a href="index.html#sec-contact" data-i18n="nav_contact"></a>
           </nav>

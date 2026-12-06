@@ -1262,19 +1262,13 @@
         inner = `<div id="mount-sku-${ch.id}"></div>`;
       }
 
-      const zoomNote = (ch.type === "gallery" || ch.type === "gallery-lineup" || ch.type === "video-gallery" || ch.type === "sketchfab-gallery")
-        ? `<span class="mono" style="font-size:0.72rem;color:var(--site-ink-dim);">${esc(ui("work_click_zoom"))}</span>`
-        : "";
+      const chNum = String(chapters.indexOf(ch) + 1).padStart(2, "0");
 
       return `
         <section id="${ch.id}" class="scroll-anchor">
-          <div class="sec-header sec-header--row">
-            <div>
-              <p class="sec-kicker">${esc(ch.kicker)}</p>
-              <h2 class="sec-title">${esc(ch.title)}</h2>
-              <p class="sec-sub">${esc(ch.sub)}</p>
-            </div>
-            ${zoomNote}
+          <div class="work-sec-head">
+            <span class="mono work-sec-num">${chNum}</span>
+            <h2 class="work-sec-title">${esc(ch.title)}</h2>
           </div>
           ${inner}
         </section>`;

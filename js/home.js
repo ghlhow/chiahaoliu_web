@@ -1,52 +1,67 @@
 /* ==========================================================================
    ChiaHao Liu Portfolio — Homepage Controller (index.html)
-   Spotlight · Dual-Lens + 5-Category Filter · Capabilities · Experience · Contact
+   Luminous 3D X-Ray Loupe Hero (5 Works) · 5-Category Expandable Pillar Rows
    ========================================================================== */
 
 (function () {
   const { esc } = window.SiteUI;
-  const { t, ui } = window.SiteI18n;
+  const { t, ui, getLang } = window.SiteI18n;
 
   let DATA = null;
-  let activeLens = "selected"; // 'selected' | 'studio' | 'commercial' | 'all'
-  let activeCat = "all";       // 'all' | 'environments' | 'hard-surface' | 'commercial' | 'materials' | 'characters'
+  let loupeIdx = 0;
+  let loupeRafId = null;
 
-  const EXPERIENCE_SNAPSHOT = [
+  /* ---------- Top Interactive 3D X-Ray Loupe Slides (5 Pixel-Aligned Pairs) ---------- */
+  const LOUPE_SLIDES = [
     {
-      period: "Mar 2025 – Present",
-      org: { en: "Histoury Inc. — Remote", zh: "Histoury Inc. — 遠端" },
-      role: { en: "3D Generalist · Ancient Rome Mobile AR", zh: "3D 全才美術 · 古羅馬行動 AR 歷史重建" },
-      summary: {
-        en: "Hands-on production of mobile AR environments and props reconstructing ancient Rome, Herculaneum & Pompeii in Unity—modular assets, trim sheets, baked lighting, and strict mobile draw-call budgets.",
-        zh: "負責古羅馬（Rome、Herculaneum 與 Pompeii）行動端 AR 歷史環境與道具製作，於 Unity 實作模組化建築套件、Trim Sheet、貼圖烘焙與嚴格的行動端效能與記憶體優化。"
-      }
+      id: "espresso-machine",
+      code: "01",
+      short: { en: "Espresso Machine", zh: "咖啡機配色" },
+      title: { en: "Ascaso Espresso Machine · Multi-SKU", zh: "Ascaso 義式濃縮咖啡機 · 多配色" },
+      leftLabel: { en: "Matte Charcoal", zh: "消光炭黑 SKU" },
+      rightLabel: { en: "Pistachio Green", zh: "開心果綠 SKU" },
+      left: "assets/works/espresso-machine/web/color_black.jpg",
+      right: "assets/works/espresso-machine/web/color_green.jpg"
     },
     {
-      period: "Jan 2022 – Nov 2024",
-      org: { en: "Weston Game Lab / University of Chicago", zh: "芝加哥大學 Weston Game Lab" },
-      role: { en: "Contract 3D Artist · Visual Effects & Art Director", zh: "合約 3D 美術 · 視覺特效與美術指導" },
-      summary: {
-        en: "Led art direction, environment lookdev, lighting mood, VFX pipelines (Unreal Engine, Maya, ZBrush), and stylized character production across interactive game projects.",
-        zh: "主導多款互動遊戲之美術風格規範、環境燈光氛圍、即時 VFX（Unreal Engine、Maya、ZBrush）與風格化角色資產管線。"
-      }
+      id: "my-ideal-gym",
+      code: "02",
+      short: { en: "My Ideal GYM", zh: "健身空間 GYM" },
+      title: { en: "My Ideal GYM · Interior ArchViz", zh: "My Ideal GYM 精品健身空間" },
+      leftLabel: { en: "Final Render", zh: "最終實景算圖" },
+      rightLabel: { en: "Twinmotion Clay", zh: "白模輪廓通道" },
+      left: "assets/works/my-ideal-gym/web/gym_02_wide_cardio.jpg",
+      right: "assets/works/my-ideal-gym/web/clay_01_cardio_zone.jpg"
     },
     {
-      period: "Jun 2022 – Jul 2024",
-      org: { en: "YOU42 — Charleston, SC", zh: "YOU42 — 美國南卡查爾斯頓" },
-      role: { en: "Visual Effects & Art Director", zh: "視覺特效與美術總監" },
-      summary: {
-        en: "Directed 3D art direction, visual effects, and animation pipelines using Unreal Engine, Maya, and ZBrush across multi-disciplinary teams.",
-        zh: "統籌 3D 美術指導、動畫與視覺特效管線（Unreal Engine、Maya、ZBrush），確保跨團隊風格一致與如期交付。"
-      }
+      id: "cosmetic-bottle-viz",
+      code: "03",
+      short: { en: "Cosmetic Bottle", zh: "美妝精華瓶" },
+      title: { en: "Cosmetic Bottle 3D Visualization", zh: "精品美妝精華瓶商業 3D" },
+      leftLabel: { en: "Glass & Gold Lookdev", zh: "玻璃金屬精渲" },
+      rightLabel: { en: "Studio Clay", zh: "展台純白模" },
+      left: "assets/works/cosmetic-bottle-viz/web/beauty_03_plinth_shadow.jpg",
+      right: "assets/works/cosmetic-bottle-viz/web/clay_01_plinth.jpg"
     },
     {
-      period: "Feb 2009 – Feb 2017",
-      org: { en: "YOU42 / Kiz Studios — Charleston, SC", zh: "YOU42 / Kiz Studios — 美國南卡查爾斯頓" },
-      role: { en: "Lead Environment Artist / 3D Modeler", zh: "首席環境美術師 / 3D 模型師" },
-      summary: {
-        en: "Led environment and prop production from pre-production through shipped game releases (including Might & Mayhem), spanning high-poly ZBrush sculpts to optimized low-poly game meshes.",
-        zh: "主導多款商業遊戲（含《Might & Mayhem》）自前期到發行的環境與道具管線，涵蓋 ZBrush 高模雕刻、法線烘焙與即時引擎低模優化。"
-      }
+      id: "architecture-project-a10",
+      code: "04",
+      short: { en: "Project A10", zh: "建築 A10" },
+      title: { en: "Architecture Project A10", zh: "現代住宅建築視覺 A10" },
+      leftLabel: { en: "Final Render", zh: "最終實景算圖" },
+      rightLabel: { en: "Twinmotion Clay", zh: "白模輪廓通道" },
+      left: "assets/works/architecture-project-a10/web/arch_08_street_wide.jpg",
+      right: "assets/works/architecture-project-a10/web/clay_01_street.jpg"
+    },
+    {
+      id: "toaster-3d-visualization",
+      code: "05",
+      short: { en: "Toaster CGI", zh: "烤吐司機" },
+      title: { en: "Toaster 3D Visualization", zh: "烤吐司機商業 3D 視覺" },
+      leftLabel: { en: "Anodized Lookdev", zh: "陽極金屬算圖" },
+      rightLabel: { en: "Clay & Contour", zh: "白模線框通道" },
+      left: "assets/works/toaster-viz/web/beauty_02_dual_pedestal.jpg",
+      right: "assets/works/toaster-viz/web/clay_02_dual_pedestal.jpg"
     }
   ];
 
@@ -61,362 +76,284 @@
     throw new Error("Unable to load projects.json");
   }
 
-  function renderSpotlight() {
-    const mount = document.getElementById("spotlight-mount");
+  /* ---------- Top Interactive Horizontal Slide-Reveal Showcase ---------- */
+  function renderLoupeHero() {
+    const mount = document.getElementById("loupe-hero-mount");
+    if (!mount) return;
+    if (loupeRafId) {
+      cancelAnimationFrame(loupeRafId);
+      loupeRafId = null;
+    }
+
+    const zh = getLang() === "zh";
+    const cur = LOUPE_SLIDES[loupeIdx] || LOUPE_SLIDES[0];
+
+    mount.innerHTML = `
+      <div class="loupe-hero-wrap">
+        <div class="loupe-toolbar">
+          <span class="loupe-hint mono">
+            ${zh ? "滑鼠左右滑過或拖曳即時對比" : "GLIDE OR DRAG HORIZONTALLY TO COMPARE"}
+          </span>
+          <div class="reveal-switcher" role="tablist" aria-label="Interactive Breakdown Selector">
+            ${LOUPE_SLIDES.map((s, i) => `
+              <button type="button" role="tab" aria-selected="${i === loupeIdx}" data-loupe-idx="${i}" class="reveal-pill ${i === loupeIdx ? "is-active" : ""}">
+                <span class="mono" style="opacity:0.65;">${s.code}</span>
+                <span>${esc(t(s.short))}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="hero-reveal-stage" id="hero-reveal-stage" tabindex="0" role="slider" aria-label="Interactive 3D Breakdown Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img class="hero-reveal-img hero-reveal-right" src="${esc(cur.right)}" alt="${esc(t(cur.rightLabel))}" />
+          <div class="hero-reveal-overlay" id="hero-reveal-overlay">
+            <img class="hero-reveal-img hero-reveal-left" src="${esc(cur.left)}" alt="${esc(t(cur.leftLabel))}" />
+          </div>
+
+          <div class="hero-reveal-line" id="hero-reveal-line">
+            <div class="hero-reveal-handle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 6 3 12 9 18"></polyline>
+                <polyline points="15 6 21 12 15 18"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-reveal-badge hero-reveal-badge--l mono">${esc(t(cur.leftLabel))}</div>
+          <div class="hero-reveal-badge hero-reveal-badge--r mono">${esc(t(cur.rightLabel))}</div>
+
+          <div class="hero-reveal-footer">
+            <div>
+              <span class="mono hero-reveal-code">${cur.code} / 0${LOUPE_SLIDES.length}</span>
+              <span class="hero-reveal-name">${esc(t(cur.title))}</span>
+            </div>
+            <a href="work.html?id=${encodeURIComponent(cur.id)}" class="hero-reveal-cta mono">
+              ${zh ? "檢視完整作品 →" : "Inspect Breakdown →"}
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    mount.querySelectorAll("[data-loupe-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        loupeIdx = Number(btn.dataset.loupeIdx);
+        renderLoupeHero();
+      });
+    });
+
+    const stage = mount.querySelector("#hero-reveal-stage");
+    const overlay = mount.querySelector("#hero-reveal-overlay");
+    const line = mount.querySelector("#hero-reveal-line");
+    if (!stage || !overlay || !line) return;
+
+    let currentPct = 50;
+    let targetPct = 50;
+    let userInteracting = false;
+    let pointerDown = false;
+    const startTs = performance.now();
+
+    function applyPct(p) {
+      const clamped = Math.max(2, Math.min(98, p));
+      overlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      line.style.left = `${clamped}%`;
+      stage.setAttribute("aria-valuenow", String(Math.round(clamped)));
+    }
+
+    function pctFromX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    function tick(now) {
+      if (!userInteracting) {
+        const elapsed = (now - startTs) / 1000;
+        targetPct = 50 + Math.sin(elapsed * 1.15) * 14;
+      }
+      currentPct += (targetPct - currentPct) * 0.16;
+      applyPct(currentPct);
+      loupeRafId = requestAnimationFrame(tick);
+    }
+
+    stage.addEventListener("pointermove", (e) => {
+      if (e.target.closest("a")) return;
+      if (e.pointerType === "mouse" || pointerDown) {
+        userInteracting = true;
+        targetPct = pctFromX(e.clientX);
+      }
+    });
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a")) return;
+      pointerDown = true;
+      userInteracting = true;
+      stage.setPointerCapture(e.pointerId);
+      targetPct = pctFromX(e.clientX);
+    });
+
+    stage.addEventListener("pointerup", () => { pointerDown = false; });
+    stage.addEventListener("pointercancel", () => { pointerDown = false; });
+
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); userInteracting = true; targetPct = Math.max(4, targetPct - 5); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); userInteracting = true; targetPct = Math.min(96, targetPct + 5); }
+    });
+
+    applyPct(50);
+    loupeRafId = requestAnimationFrame(tick);
+  }
+
+  /* ---------- 5-Category Quick-Jump Anchor Bar (No "All" Tab) ---------- */
+  function renderCategoryJumpBar() {
+    const mount = document.getElementById("cat-jump-bar");
     if (!mount || !DATA) return;
 
-    const primary = DATA.works.find((w) => w.spotlight === "primary") || DATA.works[0];
-    const sec1 = DATA.works.find((w) => w.spotlight === "secondary-1");
-    const sec2 = DATA.works.find((w) => w.spotlight === "secondary-2");
+    const works = DATA.works || [];
+    const cats = DATA.categories || [];
 
-    const primaryHtml = `
-      <article class="blueprint-card">
-        <div class="blueprint-top">
-          <span class="status-pill"><span class="status-dot"></span><span>${esc(ui("spot_badge_prod"))}</span></span>
-          <span class="mono" style="font-size:0.74rem;color:var(--site-ink-dim);">01–03 / ROME · HERCULANEUM · POMPEII</span>
-        </div>
-
-        <div class="blueprint-body">
-          <p class="mono" style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--site-accent);margin:0 0 8px;">
-            ${esc(t(primary.categoryLabel))}
-          </p>
-          <h3 style="margin:0;font-size:clamp(1.45rem,2.5vw,2.05rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;">
-            ${esc(t(primary.title))}
-          </h3>
-          <p style="margin:12px 0 0;font-size:0.92rem;color:var(--site-ink-muted);max-width:560px;line-height:1.65;">
-            ${esc(t(primary.summary))}
-          </p>
-
-          <div class="blueprint-specs">
-            <div>
-              <div class="meta-label">${window.SiteI18n.getLang() === "zh" ? "三大歷史章節" : "3 Major Chapters"}</div>
-              <div class="meta-value">Rome · Herculaneum · Pompeii</div>
-            </div>
-            <div>
-              <div class="meta-label">${window.SiteI18n.getLang() === "zh" ? "場景結構" : "Scene Structure"}</div>
-              <div class="meta-value">${window.SiteI18n.getLang() === "zh" ? "每大項含多個歷史地標" : "Multiple Locations Each"}</div>
-            </div>
-            <div>
-              <div class="meta-label">${window.SiteI18n.getLang() === "zh" ? "目標引擎" : "Target Engine"}</div>
-              <div class="meta-value">Unity · Mobile AR</div>
-            </div>
-          </div>
-
-          <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-            <div class="work-tools" style="padding-top:0;margin-top:0;">
-              ${primary.tools.map((tool) => `<span class="tool-chip">${esc(tool)}</span>`).join("")}
-            </div>
-            <span class="mono" style="font-size:0.74rem;color:var(--site-accent);">${esc(ui("spot_cta_soon"))}</span>
-          </div>
-        </div>
-      </article>
-    `;
-
-    function sideCard(w) {
-      if (!w) return "";
+    mount.innerHTML = cats.map((c) => {
+      const count = works.filter((w) => w.category === c.id).length;
       return `
-        <a href="work.html?id=${encodeURIComponent(w.id)}" class="spot-card">
-          <img src="${esc(w.cover)}" alt="${esc(t(w.title))}" loading="lazy" />
-          <div class="spot-scrim"></div>
-          <div class="spot-content">
-            <div class="mono" style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--site-hero-accent);margin-bottom:4px;">
-              ${esc(t(w.categoryLabel))}
-            </div>
-            <div style="font-size:1.25rem;font-weight:600;letter-spacing:-0.02em;">${esc(t(w.title))}</div>
-            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${(w.badges || []).slice(0, 2).map((b) => `<span class="work-badge">${esc(t(b))}</span>`).join("")}
-              </div>
-              <span class="mono" style="font-size:0.74rem;color:var(--site-hero-accent);">${esc(ui("spot_cta_open"))}</span>
-            </div>
-          </div>
+        <a href="#cat-${esc(c.id)}" class="cat-tab">
+          <span class="cat-tab-code">${esc(c.code)}</span>
+          <span>${esc(t(c.short))}</span>
+          <span class="cat-tab-count">${count}</span>
         </a>
       `;
-    }
-
-    mount.innerHTML = `
-      <div class="spotlight-grid">
-        ${primaryHtml}
-        <div class="spotlight-side">
-          ${sideCard(sec1)}
-          ${sideCard(sec2)}
-        </div>
-      </div>
-    `;
+    }).join("");
   }
 
-  function matchesLens(item, lens) {
-    if (lens === "selected") return item.status === "ready" || item.status === "coming-soon" || item.tier === "flagship" || item.featured;
-    if (lens === "studio") return item.track === "studio" || item.track === "both";
-    if (lens === "commercial") return item.track === "commercial" || item.track === "both";
-    return true;
-  }
+  /* ---------- 5-Category Expandable Pillar Rows (Option C Architecture) ---------- */
+  function renderCategoryRows() {
+    const mount = document.getElementById("category-rows-mount");
+    if (!mount || !DATA) return;
 
-  function renderFilters() {
-    const lensMount = document.getElementById("lens-bar");
-    const catMount = document.getElementById("cat-bar");
-    if (!lensMount || !catMount || !DATA) return;
+    const zh = getLang() === "zh";
+    const works = DATA.works || [];
+    const cats = DATA.categories || [];
 
-    const allCombined = [...DATA.works, ...(DATA.migrationQueue || [])];
-    const lenses = [
-      { id: "selected", label: ui("lens_selected"), count: DATA.works.length },
-      { id: "studio", label: ui("lens_studio"), count: allCombined.filter((w) => matchesLens(w, "studio")).length },
-      { id: "commercial", label: ui("lens_commercial"), count: allCombined.filter((w) => matchesLens(w, "commercial")).length },
-      { id: "all", label: ui("lens_all"), count: allCombined.length }
-    ];
+    mount.innerHTML = cats.map((cat) => {
+      const items = works.filter((w) => w.category === cat.id);
+      const isDense = items.length >= 6;
+      const countLabel = zh ? `${String(items.length).padStart(2, "0")} 件作品` : `${String(items.length).padStart(2, "0")} WORKS`;
 
-    lensMount.innerHTML = lenses.map((l) => `
-      <button type="button" data-lens="${l.id}" class="lens-btn ${activeLens === l.id ? "is-active" : ""}">
-        <span>${esc(l.label)}</span>
-        <span class="mono pill-count">(${l.count})</span>
-      </button>
-    `).join("");
-
-    lensMount.querySelectorAll("[data-lens]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeLens = btn.dataset.lens;
-        renderFilters();
-        renderGallery();
-      });
-    });
-
-    const poolForCounts = activeLens === "selected"
-      ? DATA.works
-      : allCombined.filter((w) => matchesLens(w, activeLens));
-
-    const catButtons = [
-      { id: "all", code: "00", label: ui("cat_all"), count: poolForCounts.length },
-      ...DATA.categories.map((c) => ({
-        id: c.id,
-        code: c.code,
-        label: t(c.short),
-        count: poolForCounts.filter((w) => w.category === c.id).length
-      }))
-    ];
-
-    catMount.innerHTML = catButtons.map((c) => `
-      <button type="button" data-cat="${c.id}" class="cat-pill ${activeCat === c.id ? "is-active" : ""}">
-        ${c.id !== "all" ? `<span style="opacity:0.6;">${esc(c.code)}</span>` : ""}
-        <span>${esc(c.label)}</span>
-        <span class="pill-count">${c.count}</span>
-      </button>
-    `).join("");
-
-    catMount.querySelectorAll("[data-cat]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCat = btn.dataset.cat;
-        renderFilters();
-        renderGallery();
-      });
-    });
-  }
-
-  function renderGallery() {
-    const grid = document.getElementById("work-grid");
-    const queueWrap = document.getElementById("queue-mount");
-    if (!grid || !queueWrap || !DATA) return;
-
-    const visibleWorks = DATA.works.filter((w) => {
-      const okLens = matchesLens(w, activeLens);
-      const okCat = activeCat === "all" || w.category === activeCat;
-      return okLens && okCat;
-    });
-
-    if (!visibleWorks.length) {
-      grid.innerHTML = `
-        <div class="surface-card" style="grid-column:1 / -1;padding:28px;text-align:center;color:var(--site-ink-muted);font-size:0.9rem;">
-          ${esc(ui("empty_works"))}
-        </div>`;
-    } else {
-      grid.innerHTML = visibleWorks.map((w) => {
+      const stripsHtml = items.map((w, idx) => {
         const isReady = w.status === "ready";
-        const tagOpen = isReady
-          ? `<a href="work.html?id=${encodeURIComponent(w.id)}" class="work-card">`
-          : `<article class="work-card work-card--placeholder">`;
-        const tagClose = isReady ? `</a>` : `</article>`;
+        const stripNum = String(idx + 1).padStart(2, "0");
+        const toolsLine = (w.tools || []).slice(0, 3).join(" · ");
 
-        const thumbHtml = isReady
-          ? `<div class="work-thumb">
-              <img src="${esc(w.cover)}" alt="${esc(t(w.title))}" loading="lazy" />
-              <div class="work-badges">
-                ${(w.badges || []).slice(0, 3).map((b) => `<span class="work-badge">${esc(t(b))}</span>`).join("")}
-              </div>
-             </div>`
-          : `<div class="work-thumb work-thumb--blueprint">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span class="status-pill"><span class="status-dot"></span><span>${esc(ui("status_soon"))}</span></span>
-                <span class="mono" style="font-size:0.7rem;color:var(--site-ink-dim);">WORK ${esc(w.code)}</span>
-              </div>
-              <div>
-                <div class="mono" style="font-size:0.72rem;color:var(--site-accent);margin-bottom:4px;">RESERVED FLAGSHIP SLOT</div>
-                <div style="font-size:0.86rem;color:var(--site-ink-muted);">${esc(t(w.subtitle))}</div>
-              </div>
-             </div>`;
-
-        return `
-          ${tagOpen}
-            ${thumbHtml}
-            <div class="work-card-body">
-              <div class="work-card-meta">
-                <span>${esc(t(w.categoryLabel))}</span>
-                <span style="color:var(--site-ink-dim);">${esc(w.code)}</span>
-              </div>
-              <h3 class="work-card-title">${esc(t(w.title))}</h3>
-              <p class="work-card-sub">${esc(t(w.summary))}</p>
-              <div class="work-tools">
-                ${(w.tools || []).slice(0, 4).map((tool) => `<span class="tool-chip">${esc(tool)}</span>`).join("")}
+        if (isReady) {
+          return `
+            <div class="cat-strip" data-work-href="work.html?id=${encodeURIComponent(w.id)}" role="button" tabindex="0">
+              <img src="${esc(w.cover)}" alt="${esc(t(w.title))}" class="pillar-img" loading="lazy" />
+              <div class="pillar-scrim"></div>
+              <div class="strip-index mono">${stripNum}</div>
+              <div class="strip-content">
+                <div class="strip-eyebrow mono">${stripNum} · ${esc(t(cat.short))}</div>
+                <h3 class="strip-title">${esc(t(w.title))}</h3>
+                ${toolsLine ? `<p class="strip-sub">${esc(toolsLine)}</p>` : ""}
+                <div class="strip-actions">
+                  <a href="work.html?id=${encodeURIComponent(w.id)}" class="pillar-btn pillar-btn--primary mono">
+                    ${zh ? "檢視作品 →" : "View Work →"}
+                  </a>
+                </div>
               </div>
             </div>
-          ${tagClose}
+          `;
+        }
+
+        // Architectural Blueprint strip for reserved Ancient Rome slots
+        return `
+          <div class="cat-strip cat-strip--soon">
+            <div class="strip-blueprint-bg" aria-hidden="true"></div>
+            <div class="strip-index strip-index--soon mono">${stripNum}</div>
+            <div class="strip-content">
+              <div class="strip-eyebrow mono">${esc(ui("status_soon"))}</div>
+              <h3 class="strip-title">${esc(t(w.title))}</h3>
+              <p class="strip-sub">Unity · Mobile AR · ${zh ? "古羅馬歷史重建" : "Historical 3D Reconstruction"}</p>
+            </div>
+          </div>
         `;
       }).join("");
-    }
 
-    // Show archive migration roadmap when viewing All Works, a specific non-selected lens, or categories 01/03/04/05
-    const showQueue = activeLens !== "selected" || activeCat === "materials" || activeCat === "characters" || activeCat === "environments" || activeCat === "commercial";
-    const queueItems = (DATA.migrationQueue || []).filter((item) => {
-      const okLens = activeLens === "selected" ? true : matchesLens(item, activeLens);
-      const okCat = activeCat === "all" || item.category === activeCat;
-      return okLens && okCat;
-    });
-
-    if (showQueue && queueItems.length) {
-      queueWrap.innerHTML = `
-        <div class="queue-panel">
-          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;">
-            <div>
-              <div class="mono" style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--site-accent);">${esc(ui("status_queue"))} (${queueItems.length})</div>
-              <h3 style="margin:4px 0 0;font-size:1.1rem;font-weight:600;">${esc(ui("queue_heading"))}</h3>
-              <p style="margin:4px 0 0;font-size:0.84rem;color:var(--site-ink-muted);">${esc(ui("queue_sub"))}</p>
+      return `
+        <section id="cat-${esc(cat.id)}" class="cat-row-section scroll-anchor">
+          <div class="cat-row-head">
+            <div class="cat-row-title-group">
+              <span class="mono cat-row-code">${esc(cat.code)}</span>
+              <h2 class="cat-row-title">${esc(t(cat.label))}</h2>
             </div>
+            <span class="mono cat-row-count">${countLabel}</span>
           </div>
-          <div class="queue-grid">
-            ${queueItems.map((q) => {
-              const cat = DATA.categories.find((c) => c.id === q.category);
-              return `
-                <div class="queue-row">
-                  <div>
-                    <div class="mono" style="font-size:0.68rem;color:var(--site-accent);text-transform:uppercase;">
-                      ${cat ? `${esc(cat.code)} ${esc(t(cat.short))}` : ""} · ${esc(q.tier)}
-                    </div>
-                    <div class="queue-title">${esc(t(q.title))}</div>
-                    <div class="queue-note">${esc(t(q.note))}</div>
-                  </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:190px;">
-                    ${(q.tools || []).slice(0, 2).map((tl) => `<span class="tool-chip">${esc(tl)}</span>`).join("")}
-                  </div>
-                </div>`;
-            }).join("")}
+          <div class="cat-strips ${isDense ? "cat-strips--dense" : ""}" data-strip-row="${esc(cat.id)}">
+            ${stripsHtml}
           </div>
-        </div>
+        </section>
       `;
-    } else {
-      queueWrap.innerHTML = "";
-    }
-  }
+    }).join("");
 
-  function renderCapabilities() {
-    const mount = document.getElementById("cap-mount");
-    if (!mount) return;
-    const studioItems = ui("cap_studio_items");
-    const commItems = ui("cap_comm_items");
+    // Bind silky hover / tap expand per row
+    mount.querySelectorAll("[data-strip-row]").forEach((row) => {
+      const strips = Array.from(row.querySelectorAll(".cat-strip"));
 
-    mount.innerHTML = `
-      <div class="cap-grid">
-        <article class="cap-card">
-          <div class="mono" style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--site-accent);">
-            ${esc(ui("cap_studio_tag"))}
-          </div>
-          <h3 style="margin:8px 0 0;font-size:1.25rem;font-weight:600;">${esc(ui("cap_studio_title"))}</h3>
-          <ul class="cap-list">
-            ${studioItems.map((txt) => `<li><span class="cap-bullet"></span><span>${esc(txt)}</span></li>`).join("")}
-          </ul>
-        </article>
+      strips.forEach((strip) => {
+        strip.addEventListener("mouseenter", () => {
+          row.classList.add("has-hover");
+          strips.forEach((el) => el.classList.toggle("is-expanded", el === strip));
+        });
 
-        <article class="cap-card">
-          <div class="mono" style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--site-accent);">
-            ${esc(ui("cap_comm_tag"))}
-          </div>
-          <h3 style="margin:8px 0 0;font-size:1.25rem;font-weight:600;">${esc(ui("cap_comm_title"))}</h3>
-          <ul class="cap-list">
-            ${commItems.map((txt) => `<li><span class="cap-bullet"></span><span>${esc(txt)}</span></li>`).join("")}
-          </ul>
-        </article>
-      </div>
-    `;
-  }
+        strip.addEventListener("focusin", () => {
+          row.classList.add("has-hover");
+          strips.forEach((el) => el.classList.toggle("is-expanded", el === strip));
+        });
 
-  function renderExperience() {
-    const mount = document.getElementById("exp-mount");
-    if (!mount) return;
-    mount.innerHTML = `
-      <div class="timeline-list">
-        ${EXPERIENCE_SNAPSHOT.map((item) => `
-          <article class="timeline-item">
-            <div>
-              <div class="timeline-period">${esc(item.period)}</div>
-              <div class="timeline-org">${esc(t(item.org))}</div>
-            </div>
-            <div>
-              <h3 class="timeline-role">${esc(t(item.role))}</h3>
-              <p style="margin:8px 0 0;font-size:0.88rem;color:var(--site-ink-muted);line-height:1.6;">
-                ${esc(t(item.summary))}
-              </p>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-    `;
-  }
+        strip.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          const href = strip.dataset.workHref;
+          const alreadyExpanded = strip.classList.contains("is-expanded");
+          if (alreadyExpanded && href) {
+            window.location.href = href;
+            return;
+          }
+          row.classList.add("has-hover");
+          strips.forEach((el) => el.classList.toggle("is-expanded", el === strip));
+        });
 
-  function bindHeroTrackButtons() {
-    document.querySelectorAll("[data-jump-lens]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeLens = btn.dataset.jumpLens;
-        activeCat = "all";
-        renderFilters();
-        renderGallery();
-        const target = document.getElementById("sec-works");
-        if (target) target.scrollIntoView({ behavior: "smooth" });
+        strip.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            const href = strip.dataset.workHref;
+            if (href) {
+              e.preventDefault();
+              window.location.href = href;
+            }
+          }
+        });
+      });
+
+      row.addEventListener("mouseleave", () => {
+        row.classList.remove("has-hover");
+        strips.forEach((el) => el.classList.remove("is-expanded"));
       });
     });
   }
 
-  function bindContactForm() {
+  function bindCopyEmail() {
     const copyBtn = document.getElementById("btn-copy-email");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText("ghlhow@gmail.com");
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = ui("contact_copied");
-          setTimeout(() => { copyBtn.textContent = ui("contact_copy"); }, 1800);
-        } catch (_) {}
-      });
-    }
-
-    const form = document.getElementById("contact-form");
-    if (form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = form.querySelector("#f-name").value.trim();
-        const email = form.querySelector("#f-email").value.trim();
-        const track = form.querySelector("#f-track").value;
-        const msg = form.querySelector("#f-msg").value.trim();
-        const subject = encodeURIComponent(`[Portfolio Inquiry - ${track}] from ${name || "Visitor"}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTrack: ${track}\n\n${msg}`);
-        window.location.href = `mailto:ghlhow@gmail.com?subject=${subject}&body=${body}`;
-      });
-    }
+    if (!copyBtn) return;
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("ghlhow@gmail.com");
+        copyBtn.textContent = ui("contact_copied");
+        setTimeout(() => { copyBtn.textContent = ui("contact_copy"); }, 1800);
+      } catch (_) {}
+    });
   }
 
   function renderAll() {
     window.SiteI18n.applyStatic();
-    renderSpotlight();
-    renderFilters();
-    renderGallery();
-    renderCapabilities();
-    renderExperience();
+    renderLoupeHero();
+    renderCategoryJumpBar();
+    renderCategoryRows();
   }
 
   async function init() {
@@ -424,8 +361,7 @@
     window.SiteTheme.renderFooter();
     DATA = await loadData();
     renderAll();
-    bindHeroTrackButtons();
-    bindContactForm();
+    bindCopyEmail();
 
     window.addEventListener("langchange", renderAll);
   }
