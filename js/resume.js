@@ -17,8 +17,8 @@
       zh: "美國南卡羅來納州查爾斯頓（Charleston, SC）· 具備美國合法工作資格"
     },
     summary: {
-      en: "Versatile 3D Artist with 10+ years of experience specializing in environment art, prop creation, and set dressing for games and real-time applications. Highly proficient across the full 3D pipeline—from modeling and texturing to lighting and engine integration (Unity & Unreal). Known for strong visual judgment, production efficiency, and collaborative leadership. Experienced in both hands-on asset creation and art direction.",
-      zh: "擁有超過 10 年業界資歷的全方位 3D 美術師，專精遊戲與即時互動應用的環境美術、硬表面道具製作與場景佈置。熟悉完整 3D 生產管線——涵蓋建模、貼圖材質、燈光氛圍到即時引擎整合（Unity & Unreal Engine），兼具高精度實作能力與跨部門美術指導領導力。"
+      en: "Versatile 3D Artist with 15+ years of experience specializing in environment art, prop creation, and set dressing for games and real-time applications. Highly proficient across the full 3D pipeline—from modeling and texturing to lighting and engine integration (Unity & Unreal Engine). Known for strong visual judgment, production efficiency, and collaborative leadership. Experienced in both hands-on asset creation and art direction.",
+      zh: "擁有超過 15 年業界資歷的全方位 3D 美術師，專精遊戲與即時互動應用的環境美術、硬表面道具製作與場景佈置。熟悉完整 3D 生產管線——涵蓋建模、貼圖材質、燈光氛圍營造到即時引擎整合（Unity & Unreal Engine），兼具高精度實作能力與跨部門美術指導的領導經驗。"
     },
     skillGroups: [
       {
@@ -28,7 +28,7 @@
             "Environment & Prop Modeling (Hard-Surface / Stylized / Realistic)",
             "Set Dressing, Lighting & Visual Polish",
             "PBR Texturing & Procedural Material Creation",
-            "High-Poly to Low-Poly Workflow & Baking",
+            "High-Poly to Low-Poly Workflow & Normal Baking",
             "UV Layout, Trim Sheets & Mobile Optimization",
             "Art Direction & Visual Consistency"
           ],
@@ -36,7 +36,7 @@
             "環境場景與道具建模（硬表面／風格化／寫實）",
             "場景佈置、燈光氛圍調校與視覺精修",
             "PBR 物理貼圖與程序化材質生成器開發",
-            "高模雕刻轉低模烘焙流程（High-to-Low Poly）",
+            "高模雕刻轉低模與法線烘焙流程（High-to-Low Poly）",
             "UV 佈局、Trim Sheet 與行動端效能優化",
             "美術風格指導（Art Direction）與品質控管"
           ]
@@ -48,16 +48,16 @@
           en: [
             "Real-Time Engines: Unity, Unreal Engine, Twinmotion",
             "Modeling & Sculpting: Autodesk Maya, Blender, ZBrush",
-            "Materials & Lookdev: Substance 3D Painter, Substance 3D Designer (SBSAR)",
-            "Compositing & Presentation: Adobe After Effects, Sketchfab",
-            "Bilingual Communication: English & Mandarin Chinese (localization support)"
+            "Materials & Lookdev: Substance 3D Painter, Substance 3D Designer",
+            "Compositing & 3D Presentation: Adobe After Effects, Sketchfab",
+            "Communication: Bilingual in English & Mandarin Chinese (game localization support)"
           ],
           zh: [
             "即時引擎：Unity、Unreal Engine、Twinmotion",
             "建模與雕刻：Autodesk Maya、Blender、ZBrush",
-            "材質與外觀開發：Substance 3D Painter、Substance 3D Designer (SBSAR)",
-            "合成與展示：Adobe After Effects、Sketchfab",
-            "中英雙語溝通與遊戲在地化協作能力"
+            "材質與外觀開發：Substance 3D Painter、Substance 3D Designer",
+            "合成與 3D 展示：Adobe After Effects、Sketchfab",
+            "雙語溝通：中英雙語與遊戲在地化協作支援"
           ]
         }
       }
@@ -66,7 +66,7 @@
       {
         period: "Mar 2025 – Present",
         company: { en: "Histoury Inc. — Remote", zh: "Histoury Inc. — 遠端" },
-        role: { en: "3D Generalist", zh: "3D 全才美術師（3D Generalist）" },
+        role: { en: "3D Artist", zh: "3D 美術師（3D Artist）" },
         bullets: {
           en: [
             "Hands-on production of mobile AR environments and props focused on historical reconstruction of ancient Rome, Herculaneum, and Pompeii.",
@@ -79,27 +79,27 @@
             "實作古羅馬（Rome、Herculaneum 與 Pompeii）歷史重建題材之行動端 AR 環境與建築道具。",
             "在嚴格的行動端效能預算內，設計並優化模組化環境建築資產。",
             "針對 AR 工作流程製作高效 Trim Sheet、法線與貼圖烘焙及 UV 佈局。",
-            "於 Unity 中整合資產、配置既有動畫 NPC 並管理整體場景配置。",
-            "持續於視覺擬真度、Draw Call 與行動裝置記憶體限制之間取得最佳平衡。"
+            "在 Unity 中整合資產、配置既有動畫 NPC 並管理整體場景配置。",
+            "持續在視覺擬真度、Draw Call 與行動裝置記憶體限制之間取得最佳平衡。"
           ]
         }
       },
       {
         period: "Jan 2022 – Nov 2024",
         company: { en: "Weston Game Lab / University of Chicago", zh: "芝加哥大學 Weston Game Lab" },
-        role: { en: "Contract 3D Artist / Visual Effects & Art Director", zh: "合約 3D 美術師／視覺特效與美術指導" },
+        role: { en: "Contract 3D Artist / Visual Effects & Art Direction", zh: "合約 3D 美術師／視覺特效與美術風格指導" },
         bullets: {
           en: [
-            "Led art direction and visual standards across multiple game and interactive projects.",
+            "Led art direction and set visual style standards across multiple game and interactive projects.",
             "Defined environment look, lighting mood, and visual consistency for real-time experiences.",
-            "Directed visual effects setup using Unreal Engine, Maya, and ZBrush.",
+            "Directed visual effects production using Unreal Engine and Maya.",
             "Reviewed and guided 3D assets to ensure quality, performance, and style alignment.",
             "Collaborated with designers, engineers, and artists to streamline pipelines and improve production efficiency."
           ],
           zh: [
-            "主導多款遊戲與互動體驗專案之美術指導與視覺品質標準。",
+            "主導多款遊戲與互動體驗專案的美術風格方向，並制定視覺品質標準。",
             "制定即時互動場景的視覺基調、燈光氛圍與風格一致性。",
-            "運用 Unreal Engine、Maya 與 ZBrush 統籌視覺特效建置。",
+            "運用 Unreal Engine 與 Maya 統籌視覺特效製作。",
             "審核並指導 3D 資產製作，確保畫質、效能與美術風格完全對齊。",
             "與企劃、工程師及美術團隊緊密協作，優化管線並提升製作效率。"
           ]
@@ -108,17 +108,17 @@
       {
         period: "Jun 2022 – Jul 2024",
         company: { en: "YOU42 — Charleston, SC", zh: "YOU42 — 美國南卡查爾斯頓" },
-        role: { en: "Visual Effects & Art Director", zh: "視覺特效與美術總監" },
+        role: { en: "Visual Effects & Art Direction", zh: "視覺特效與美術風格指導" },
         bullets: {
           en: [
             "Directed visual effects and animation using Unreal Engine, Maya, and ZBrush.",
-            "Led 3D art direction, ensuring stylistic consistency across projects.",
+            "Guided 3D art direction and visual style, ensuring stylistic consistency across projects.",
             "Developed advanced visual effects techniques to elevate project quality.",
             "Collaborated closely with cross-disciplinary teams to improve efficiency and meet production deadlines."
           ],
           zh: [
             "使用 Unreal Engine、Maya 與 ZBrush 統籌視覺特效與動畫製作。",
-            "主導 3D 美術方向，維繫跨專案的整體視覺風格一致性。",
+            "主導 3D 美術風格方向，維繫跨專案的整體視覺風格一致性。",
             "研發進階視覺特效技術以全面提升成品品質。",
             "與跨領域團隊密切配合，確保高效率交付並如期達成里程碑。"
           ]
@@ -139,13 +139,13 @@
             "規劃並執行跨媒體行銷與廣告專案之品牌與視覺策略。",
             "主導數位媒體與商業宣傳內容的整體視覺方向。",
             "管理創意製作流程並維持一致的品牌視覺標準。",
-            "透過跨部門協作將創意願景精準轉化為商業目標成果。"
+            "透過跨部門協作將創意願景精準轉化為具體的商業成果。"
           ]
         }
       },
       {
         period: "Feb 2009 – Feb 2017",
-        company: { en: "YOU42 / Kiz Studios — Charleston, SC", zh: "YOU42 / Kiz Studios — 美國南卡查爾斯頓" },
+        company: { en: "Kiz Studios (now YOU42) — Charleston, SC", zh: "Kiz Studios（現 YOU42）— 美國南卡查爾斯頓" },
         role: { en: "Lead Environment Artist / 3D Modeler", zh: "首席環境美術師／3D 模型師" },
         bullets: {
           en: [
@@ -173,6 +173,18 @@
       degree: { en: "Master of Arts — Animation", zh: "藝術碩士（M.A.）— 動畫系" },
       school: { en: "Savannah College of Art and Design (SCAD), Savannah, GA", zh: "薩凡納藝術設計學院（SCAD），美國喬治亞州" },
       period: "Sep 2005 – Jun 2008"
+    },
+    additional: {
+      en: [
+        "Strong understanding of both artistic and technical constraints in real-time projects.",
+        "Bilingual (English & Mandarin Chinese).",
+        "Eligible to work in the U.S."
+      ],
+      zh: [
+        "深諳即時互動專案在藝術表現與技術效能限制之間的平衡。",
+        "具備中英雙語溝通能力（English & Mandarin Chinese）。",
+        "具備美國合法工作資格（Eligible to work in the U.S.）。"
+      ]
     }
   };
 
@@ -244,7 +256,7 @@
         </div>
       </section>
 
-      <section>
+      <section style="margin-bottom:44px;">
         <h2 class="sec-kicker" style="margin-bottom:12px;">04 / ${esc(ui("resume_edu_title"))}</h2>
         <article class="timeline-item">
           <div>
@@ -254,11 +266,17 @@
           <div>
             <h3 class="timeline-role">${esc(t(RESUME.education.degree))}</h3>
             <p style="margin:6px 0 0;font-size:0.9rem;color:var(--site-ink-muted);">${esc(t(RESUME.education.school))}</p>
-            <p class="mono" style="margin:10px 0 0;font-size:0.78rem;color:var(--site-accent);">
-              ${lang === "zh" ? "具備美國合法工作資格（Eligible to work in the U.S.）" : "Eligible to work in the U.S."}
-            </p>
           </div>
         </article>
+      </section>
+
+      <section>
+        <h2 class="sec-kicker" style="margin-bottom:12px;">05 / ${esc(ui("resume_add_title"))}</h2>
+        <div class="surface-card" style="padding:20px 24px;">
+          <ul class="cap-list" style="margin:0;gap:8px;">
+            ${RESUME.additional[lang].map((it) => `<li style="font-size:0.88rem;"><span class="cap-bullet"></span><span>${esc(it)}</span></li>`).join("")}
+          </ul>
+        </div>
       </section>
     `;
 

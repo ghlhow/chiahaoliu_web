@@ -136,7 +136,7 @@
       ? `<div class="angle-tabs" style="margin-bottom:14px;">
           ${pairs.map((p, i) => `
             <button type="button" data-pair-idx="${i}" class="angle-btn ${i === 0 ? "is-active" : ""}">
-              ${esc(p.angle)}
+              ${esc(window.SiteI18n.getLang() === "zh" && p.angleZh ? p.angleZh : window.SiteI18n.t(p.angle))}
             </button>`).join("")}
          </div>`
       : "";
@@ -237,14 +237,14 @@
               <span class="mono" style="font-size:0.7rem;color:var(--site-ink-dim);text-transform:uppercase;">${esc(window.SiteI18n.ui("work_left_sku"))}:</span>
               ${colorways.map((c) => `
                 <button type="button" data-pick-left="${c.id}" class="sku-btn ${c.id === leftId ? "is-active" : ""}" style="height:30px;padding:0 9px;">
-                  <span class="sku-dot" style="background:${c.hex};"></span><span>${esc(c.name)}</span>
+                  <span class="sku-dot" style="background:${c.hex};"></span><span>${esc(window.SiteI18n.getLang() === "zh" && c.nameZh ? c.nameZh : c.name)}</span>
                 </button>`).join("")}
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="mono" style="font-size:0.7rem;color:var(--site-ink-dim);text-transform:uppercase;">${esc(window.SiteI18n.ui("work_right_sku"))}:</span>
               ${colorways.map((c) => `
                 <button type="button" data-pick-right="${c.id}" class="sku-btn ${c.id === rightId ? "is-active" : ""}" style="height:30px;padding:0 9px;">
-                  <span class="sku-dot" style="background:${c.hex};"></span><span>${esc(c.name)}</span>
+                  <span class="sku-dot" style="background:${c.hex};"></span><span>${esc(window.SiteI18n.getLang() === "zh" && c.nameZh ? c.nameZh : c.name)}</span>
                 </button>`).join("")}
             </div>
           </div>`;

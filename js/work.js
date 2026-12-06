@@ -30,7 +30,7 @@
         nav: zh ? "01 Unreal 實景 (8)" : "01 Unreal Renders (8)",
         kicker: zh ? "01 / Unreal Engine 即時引擎場景" : "01 / Real-Time Unreal Engine Environment",
         title: zh ? "森林與前哨站即時燈光算圖" : "Forest & Outpost Real-Time Renders",
-        sub: zh ? "於 Unreal Engine 搭建自訂森林與軍事哨站場景，測試多時段光照與雙迷彩塗裝表現。" : "Custom forest and forward outpost environment assembled in Unreal Engine to validate PBR materials across multiple lighting conditions.",
+        sub: zh ? "在 Unreal Engine 中搭建自訂森林與軍事哨站場景，測試多時段光照與雙迷彩塗裝表現。" : "Custom forest and forward outpost environment assembled in Unreal Engine to validate PBR materials across multiple lighting conditions.",
         type: "gallery",
         items: work.unrealRenders,
         cols: 3
@@ -40,7 +40,7 @@
         nav: zh ? "02 迷彩對比 (3)" : "02 Camo Compare (3)",
         kicker: zh ? "02 / 互動式 SBSAR 迷彩切換對比" : "02 / Interactive Procedural SBSAR Compare",
         title: zh ? "數碼迷彩 ↔ 叢林迷彩 同機位拖拽對比" : "Digital Camo vs. Woodland Camo Slider",
-        sub: zh ? "拖曳中間滑塊即時檢視 Substance Designer 程序化生成器於三個影棚機位的無損換膚效果。" : "Drag horizontally to compare Digital Camo and Woodland Camo generated from the same custom Substance Designer SBSAR across three camera angles.",
+        sub: zh ? "拖曳中間滑塊即時檢視 Substance Designer 程序化生成器在三個影棚機位的無損換膚效果。" : "Drag horizontally to compare Digital Camo and Woodland Camo generated from the same custom Substance Designer SBSAR across three camera angles.",
         type: "compare",
         compare: work.studioCompare
       });
@@ -91,7 +91,7 @@
         nav: zh ? "02 3D 即時模型" : "02 3D Sketchfab Viewer",
         kicker: zh ? "02 / Sketchfab 即時 3D 互動檢視" : "02 / Interactive Real-Time 3D Inspection",
         title: zh ? "360° 自由旋轉檢視 PBR 資產" : "Real-Time Sketchfab 3D Model Viewer",
-        sub: zh ? "可直接於頁面內拖曳旋轉、縮放檢視車體比例、漆面磨損與內裝座椅細節。" : "Orbit, pan, and zoom directly in the browser to inspect real-time PBR shading, silhouettes, and interior details.",
+        sub: zh ? "可直接在頁面內拖曳旋轉、縮放檢視車體比例、漆面磨損與內裝座椅細節。" : "Orbit, pan, and zoom directly in the browser to inspect real-time PBR shading, silhouettes, and interior details.",
         type: "sketchfab",
         sketchfab: work.sketchfab
       });
@@ -134,7 +134,7 @@
         id: "sec-colorways",
         nav: zh ? "01 三色 SKU 配置 (3)" : "01 Colorway Configurator (3)",
         kicker: zh ? "01 / 商業多配色互動配置器" : "01 / Interactive Multi-Colorway Studio",
-        title: zh ? "三款同機位影棚 SKU 單品切換與雙色對比" : "3-Colorway Studio Configurator & Split Compare",
+        title: zh ? "三款同機位影棚 SKU 切換與雙色對比" : "3-Colorway Studio Configurator & Split Compare",
         sub: zh ? "支援「單色高清檢視」與「雙色拖曳對比」兩種互動模式，像素精準對齊 Matte Charcoal、Pistachio Green 與 Butter Yellow 三款配色。" : "Switch seamlessly between Single SKU view and Split Compare drag mode across three pixel-aligned studio colorways: Matte Charcoal, Pistachio Green, and Butter Yellow.",
         type: "sku",
         colorways: work.colorways
@@ -144,14 +144,14 @@
         nav: zh ? "02 UE 實景短片" : "02 Unreal Engine Video",
         kicker: zh ? "02 / Unreal Engine 室內實景展示" : "02 / Unreal Engine Interior Motion",
         title: zh ? "即時光影廚房檯面產品短片" : "Real-Time Kitchen Countertop Showcase",
-        sub: zh ? "於 Unreal Engine 室內環境中呈現金屬反射、自然窗光與產品商業運鏡。" : "Real-time interior presentation capturing brushed chrome reflections and ambient kitchen lighting.",
+        sub: zh ? "在 Unreal Engine 室內環境中呈現金屬反射、自然窗光與產品商業運鏡。" : "Real-time interior presentation capturing brushed chrome reflections and ambient kitchen lighting.",
         type: "videos",
         items: work.videos
       });
       chapters.push({
         id: "sec-details",
-        nav: zh ? "03 微距與棚拍 (8)" : "03 Macro & Studio (8)",
-        kicker: zh ? "03 / 商業微距與多角度棚拍" : "03 / Macro Industrial Details & Studio Angles",
+        nav: zh ? "03 微距與影棚渲染 (8)" : "03 Macro & Studio (8)",
+        kicker: zh ? "03 / 商業微距與多角度影棚渲染" : "03 / Macro Industrial Details & Studio Angles",
         title: zh ? "撥桿、壓力錶、胡桃木把手、天空藍與半透水箱" : "Switches, Pressure Gauge, Sky Blue Edition & Water Tank",
         sub: zh ? "放大檢視拉絲不鏽鋼、胡桃木握把、拉花咖啡、天空藍特仕機身與背部半透明水箱折射細節。" : "High-magnification lookdev across brushed steel toggles, walnut portafilter grain, the Sky Blue studio angle, and rear translucent reservoir.",
         type: "gallery",
@@ -184,7 +184,7 @@
       });
       chapters.push({
         id: "sec-painter",
-        nav: zh ? "02 SP 視口 (1)" : "02 Painter Viewport (1)",
+        nav: zh ? "02 Substance Painter 視口 (1)" : "02 Painter Viewport (1)",
         kicker: zh ? "02 / Substance 3D Painter 4K 視口" : "02 / Substance 3D Painter Viewport",
         title: zh ? "即時材質圖層與自發光檢視" : "PBR Layer Stack & Emissive Lookdev",
         sub: zh ? "展示實際材質製作視口下的高光、粗糙度與發光目鏡校色。" : "Direct Substance 3D Painter viewport capture showcasing metallic roughness breakup and emissive visor glow.",
@@ -217,7 +217,7 @@
       });
       chapters.push({
         id: "sec-studio",
-        nav: zh ? "02 棚拍與四色陣容 (9)" : "02 Studio & Colorways (9)",
+        nav: zh ? "02 影棚渲染與四色陣容 (9)" : "02 Studio & Colorways (9)",
         kicker: zh ? "02 / Maya 原生材質影棚算圖" : "02 / Maya Studio Renders",
         title: zh ? "四色車隊全陣容與珍珠銀特仕版" : "Colorway Lineup & Pearl Silver Edition",
         sub: zh ? "所有電鍍金屬、烤漆油箱、輪胎橡膠與儀表玻璃皆以 Maya 原生材質球調校輸出。" : "All metallic chrome, lacquered tank paint, rubber tread, and glass instrument materials authored directly with native Maya shaders.",
@@ -254,7 +254,7 @@
         nav: zh ? "01 最終 / 白模對比 (3)" : "01 Final vs. Clay (3)",
         kicker: zh ? "01 / 燈光與材質拆解對比" : "01 / Lighting & Lookdev Breakdown",
         title: zh ? "Twinmotion 最終算圖 ↔ 白模輪廓互動對比" : "Final Render vs. Twinmotion Clay & Contour",
-        sub: zh ? "拖曳滑塊於三個機位即時對比陽極鈷藍金屬與發熱絲最終畫面與 Twinmotion 白模線框通道。" : "Drag the divider to compare final anodized metallic shading and emissive heating coils against clean Twinmotion clay-contour geometry across three camera angles.",
+        sub: zh ? "拖曳滑塊在三個機位即時對比陽極鈷藍金屬與發熱絲最終畫面與 Twinmotion 白模線框通道。" : "Drag the divider to compare final anodized metallic shading and emissive heating coils against clean Twinmotion clay-contour geometry across three camera angles.",
         type: "compare",
         compare: work.clayCompare
       });
@@ -294,9 +294,9 @@
       chapters.push({
         id: "sec-unreal",
         nav: zh ? "02 Unreal 算圖 (9)" : "02 Unreal Renders (9)",
-        kicker: zh ? "02 / Unreal Engine 即時棚拍算圖" : "02 / Unreal Engine Stage Renders",
+        kicker: zh ? "02 / Unreal Engine 即時影棚渲染" : "02 / Unreal Engine Stage Renders",
         title: zh ? "Unreal Engine 多角度即時燈光展示" : "Unreal Engine Real-Time Stage Stills",
-        sub: zh ? "於 Unreal Engine 影棚場景中以高解析度輸出，涵蓋前後 3/4、輪拱微距、側邊爬梯與車尾雙開門細節。" : "High-resolution Unreal Engine renders across hero 3/4 views, wheel-arch V8 emblem macro, side ladder, and dual rear doors.",
+        sub: zh ? "在 Unreal Engine 影棚場景中以高解析度輸出，涵蓋前後 3/4、輪拱微距、側邊爬梯與車尾雙開門細節。" : "High-resolution Unreal Engine renders across hero 3/4 views, wheel-arch V8 emblem macro, side ladder, and dual rear doors.",
         type: "gallery",
         items: work.unrealRenders,
         cols: 3
@@ -305,7 +305,7 @@
         id: "sec-studio",
         nav: zh ? "03 暗調影棚 (9)" : "03 Dark Studio (9)",
         kicker: zh ? "03 / Substance PBR 暗調影棚 Lookdev" : "03 / Dark Studio PBR Lookdev",
-        title: zh ? "暗調棚拍與車燈發光質感檢視" : "Dark Studio Turnaround & Emissive Accents",
+        title: zh ? "暗調影棚渲染與車燈發光質感檢視" : "Dark Studio Turnaround & Emissive Accents",
         sub: zh ? "低調暗灰漸層背景突顯白色裝甲漆面、LED 頭尾燈與車體裝備模組之材質對比。" : "Low-key charcoal studio turntable emphasizing crisp white armor plating, illuminated LED optics, and exterior expedition gear.",
         type: "gallery",
         items: work.studioRenders,
@@ -342,7 +342,7 @@
         nav: zh ? "01 3D 即時模型" : "01 3D Sketchfab Viewer",
         kicker: zh ? "01 / Sketchfab 即時 3D 互動檢視" : "01 / Interactive Real-Time 3D Inspection",
         title: zh ? "360° 自由旋轉檢視 X33 低模 PBR 資產" : "Real-Time Sketchfab 3D Model Viewer",
-        sub: zh ? "可直接於頁面內拖曳旋轉、縮放檢視機體造型、緋紅戰損塗裝與引擎推進器細節。" : "Orbit, pan, and zoom directly in the browser to inspect the game-ready low-poly geometry and Substance PBR texturing.",
+        sub: zh ? "可直接在頁面內拖曳旋轉、縮放檢視機體造型、緋紅戰損塗裝與引擎推進器細節。" : "Orbit, pan, and zoom directly in the browser to inspect the game-ready low-poly geometry and Substance PBR texturing.",
         type: "sketchfab",
         sketchfab: work.sketchfab
       });
@@ -351,7 +351,7 @@
         nav: zh ? "02 Unreal 實景 (4)" : "02 Unreal Renders (4)",
         kicker: zh ? "02 / Unreal Engine 峽谷飛行實景" : "02 / Unreal Engine Canyon Environment",
         title: zh ? "Unreal Engine 即時飛行算圖" : "Unreal Engine Real-Time Flight Stills",
-        sub: zh ? "於 Unreal Engine 峽谷場景中展示機身金屬反光、座艙玻璃質感與飛行剪影。" : "Real-time flight shots inside a canyon environment highlighting silhouette readability, canopy reflections, and weathered red paint.",
+        sub: zh ? "在 Unreal Engine 峽谷場景中展示機身金屬反光、座艙玻璃質感與飛行剪影。" : "Real-time flight shots inside a canyon environment highlighting silhouette readability, canopy reflections, and weathered red paint.",
         type: "gallery",
         items: work.unrealRenders,
         cols: 2
@@ -360,7 +360,7 @@
         id: "sec-blueprints",
         nav: zh ? "03 線稿三視圖 (2)" : "03 Blueprint Sheets (2)",
         kicker: zh ? "03 / 多角度線稿設定圖" : "03 / Multi-Angle Line-Art Turnarounds",
-        title: zh ? "機體正背側俯仰線稿設定" : "Orthographic & Silhouette Blueprint Sheets",
+        title: zh ? "機體正、背、側面與俯仰線稿設定" : "Orthographic & Silhouette Blueprint Sheets",
         sub: zh ? "清晰呈現雙前翼砲管、機翼弧度與尾噴口結構比例。" : "Clean orthographic line-art sheets showcasing twin nose cannons, swept wing arcs, and thruster assembly.",
         type: "gallery",
         items: work.blueprintSheets,
@@ -371,7 +371,7 @@
         nav: zh ? "04 低模線框 (5)" : "04 Low-Poly Wireframes (5)",
         kicker: zh ? "04 / Maya 遊戲級低模拓撲" : "04 / Maya Low-Poly Retopology",
         title: zh ? "整機與推進器、機砲微距拓撲布線" : "Full-Ship & Detail Wireframe Breakdown",
-        sub: zh ? "從 ZBrush 高模於 Maya 精簡重建之遊戲級布線，兼顧流線曲面與即時效能。" : "Production-ready Maya retopology converted from the ZBrush sculpt, balancing smooth curvature with tight polygon budgets.",
+        sub: zh ? "從 ZBrush 高模在 Maya 中精簡重建的遊戲級布線，兼顧流線曲面與即時效能。" : "Production-ready Maya retopology converted from the ZBrush sculpt, balancing smooth curvature with tight polygon budgets.",
         type: "gallery",
         items: work.wireframes,
         cols: 3
@@ -394,17 +394,17 @@
         nav: zh ? "02 Unreal 飛行 (10)" : "02 Unreal Flight (10)",
         kicker: zh ? "02 / Unreal Engine 山谷飛行實景" : "02 / Unreal Engine Alpine Flight Renders",
         title: zh ? "Unreal Engine 即時飛行與推進器火焰展示" : "Real-Time Mountain Patrol & Thruster Stills",
-        sub: zh ? "於 Unreal Engine 針葉山谷環境中捕捉多角度高速盤旋、俯衝與推進器噴焰效果。" : "Ten real-time Unreal Engine renders capturing low-altitude canyon maneuvers, sunlit specular highlights, and active thruster flames.",
+        sub: zh ? "在 Unreal Engine 針葉山谷環境中捕捉多角度高速盤旋、俯衝與推進器噴焰效果。" : "Ten real-time Unreal Engine renders capturing low-altitude canyon maneuvers, sunlit specular highlights, and active thruster flames.",
         type: "gallery",
         items: work.unrealRenders,
         cols: 3
       });
       chapters.push({
         id: "sec-painter",
-        nav: zh ? "03 SP 材質視口 (2)" : "03 Substance Viewport (2)",
+        nav: zh ? "03 Substance Painter 視口 (2)" : "03 Substance Viewport (2)",
         kicker: zh ? "03 / Substance 3D Painter 細節繪製" : "03 / Substance 3D Painter Lookdev",
         title: zh ? "法線裝甲接縫、發光鏡頭與磨損圖層" : "Normal Paneling, Emissive Optics & Layer Stack",
-        sub: zh ? "所有裝甲切線、螺絲鉚釘、刮痕磨損與發光感測器皆於 Substance 3D Painter 貼圖階段完成。" : "Direct viewport captures showing how paneling seams, fasteners, edge wear, and emissive optics are driven entirely through PBR maps.",
+        sub: zh ? "所有裝甲切線、螺絲鉚釘、刮痕磨損與發光感測器皆在 Substance 3D Painter 貼圖階段完成。" : "Direct viewport captures showing how paneling seams, fasteners, edge wear, and emissive optics are driven entirely through PBR maps.",
         type: "gallery",
         items: work.substanceViewport,
         cols: 2
@@ -427,7 +427,7 @@
       chapters.push({
         id: "sec-campaign",
         nav: zh ? "01 商業主視覺 (7)" : "01 Campaign Visuals (7)",
-        kicker: zh ? "01 / 精品美妝商業棚拍大片" : "01 / Luxury Beauty Campaign Key Visuals",
+        kicker: zh ? "01 / 精品美妝商業影棚渲染大片" : "01 / Luxury Beauty Campaign Key Visuals",
         title: zh ? "琥珀玻璃折射、拉絲金蓋與幾何展台光影" : "Tinted Glass Refraction, Brushed Gold Cap & Studio Plinths",
         sub: zh ? "透過精細色溫與硬朗幾何陰影調校，呈現奢華護膚精華瓶之玻璃通透度、滴管層次與金屬高光。" : "Studio-calibrated lighting and architectural plinth staging highlighting amber glass depth, internal dropper geometry, and brushed champagne-gold reflections.",
         type: "gallery",
@@ -531,10 +531,10 @@
     if (work.id === "corner-for-relax") {
       chapters.push({
         id: "sec-studio",
-        nav: zh ? "01 家具棚拍 (6)" : "01 Studio Renders (6)",
-        kicker: zh ? "01 / 中世紀實木家具商業棚拍" : "01 / Mid-Century Furniture Studio Lookdev",
+        nav: zh ? "01 家具影棚渲染 (6)" : "01 Studio Renders (6)",
+        kicker: zh ? "01 / 世紀中期現代風格家具影棚渲染" : "01 / Mid-Century Furniture Studio Lookdev",
         title: zh ? "雙人沙發、胡桃木邊櫃與編織布紋微距" : "Loveseat, Walnut Nightstand & Woven Textile Macro",
-        sub: zh ? "純淨無縫棚拍呈現粗呢編織纖維、刺繡抱枕、實木背板與黃銅把手細節。" : "Clean cyclorama studio renders highlighting tactile bouclé weave, embroidered cushions, walnut grain, and brass hardware.",
+        sub: zh ? "純淨無縫影棚渲染呈現粗呢編織纖維、刺繡抱枕、實木背板與黃銅把手細節。" : "Clean cyclorama studio renders highlighting tactile bouclé weave, embroidered cushions, walnut grain, and brass hardware.",
         type: "gallery",
         items: work.studioRenders,
         cols: 3
@@ -575,10 +575,10 @@
       });
       chapters.push({
         id: "sec-painter",
-        nav: zh ? "03 SP 視口 (2)" : "03 Substance Viewport (2)",
+        nav: zh ? "03 Substance Painter 視口 (2)" : "03 Substance Viewport (2)",
         kicker: zh ? "03 / Substance 3D Painter 材質視口" : "03 / Substance 3D Painter Lookdev",
         title: zh ? "PBR 材質圖層與做舊木紋調校" : "PBR Layer Stack & Surface Wear",
-        sub: zh ? "檢視皮革粗糙度、桌面刮痕與金屬吊燈於 Substance 3D Painter 中的即時表現。" : "Direct Substance 3D Painter viewport captures displaying leather roughness variation, timber wear, and metallic fixtures.",
+        sub: zh ? "檢視皮革粗糙度、桌面刮痕與金屬吊燈在 Substance 3D Painter 中的即時表現。" : "Direct Substance 3D Painter viewport captures displaying leather roughness variation, timber wear, and metallic fixtures.",
         type: "gallery",
         items: work.substanceViewport,
         cols: 2
@@ -603,7 +603,7 @@
         nav: zh ? "01 展示影片" : "01 UE Cinematic",
         kicker: zh ? "01 / Unreal Engine 即時動態展示" : "01 / Real-Time Unreal Engine Motion",
         title: zh ? "洞穴守護者即時引擎運鏡影片" : "Cave Guardian Real-Time Showcase Video",
-        sub: zh ? "於 Unreal Engine 洞穴場景中呈現即時光影、漂浮孢子氛圍與角色氣場。" : "Real-time Unreal Engine presentation capturing volumetric shafts, bioluminescent cave atmosphere, and character presence.",
+        sub: zh ? "在 Unreal Engine 洞穴場景中呈現即時光影、漂浮孢子氛圍與角色氣場。" : "Real-time Unreal Engine presentation capturing volumetric shafts, bioluminescent cave atmosphere, and character presence.",
         type: "videos",
         items: work.videos
       });
@@ -619,7 +619,7 @@
       });
       chapters.push({
         id: "sec-studio",
-        nav: zh ? "03 角色棚拍 (7)" : "03 Character Lookdev (7)",
+        nav: zh ? "03 角色影棚渲染 (7)" : "03 Character Lookdev (7)",
         kicker: zh ? "03 / 角色多角度影棚 Lookdev" : "03 / Character Turnaround & Close-Ups",
         title: zh ? "頭盔、皮膚紋理、臂刃與長矛特寫" : "Armor, Skin Shading & Weapon Turnarounds",
         sub: zh ? "純淨背景檢視角狀頭盔、部落刺青、金屬戰損與武器比例。" : "Neutral studio lighting isolating horned helmet details, anatomical skin shading, gauntlets, and spear proportions.",
@@ -630,7 +630,7 @@
       });
       chapters.push({
         id: "sec-painter",
-        nav: zh ? "04 SP 視口 (2)" : "04 Painter Viewport (2)",
+        nav: zh ? "04 Substance Painter 視口 (2)" : "04 Painter Viewport (2)",
         kicker: zh ? "04 / Substance 3D Painter PBR 視口" : "04 / Substance 3D Painter Viewport",
         title: zh ? "正背材質圖層與高光粗糙度檢視" : "Front & Rear PBR Layer Stack",
         sub: zh ? "呈現角色本體與長矛之實際貼圖製作視口。" : "Direct Substance 3D Painter viewport captures showing skin, leather, and weathered metal lookdev.",
@@ -643,7 +643,7 @@
         nav: zh ? "05 ZBrush 白模 (5)" : "05 ZBrush Sculpt (5)",
         kicker: zh ? "05 / ZBrush 原創高模雕刻" : "05 / ZBrush High-Poly Sculpt",
         title: zh ? "純白模肌肉解剖與裝甲體塊" : "Unshaded Anatomy & Armor Sculpt",
-        sub: zh ? "完整呈現原創角色於 ZBrush 階段的肌肉結構、頭角輪廓與長矛造型。" : "High-poly ZBrush sculpt passes demonstrating anatomical forms, silhouette balance, and gear design.",
+        sub: zh ? "完整呈現原創角色在 ZBrush 階段的肌肉結構、頭角輪廓與長矛造型。" : "High-poly ZBrush sculpt passes demonstrating anatomical forms, silhouette balance, and gear design.",
         type: "gallery",
         items: work.sculptRenders,
         cols: 3,
@@ -658,7 +658,7 @@
         nav: zh ? "01 精渲畫廊 (7)" : "01 Beauty Renders (7)",
         kicker: zh ? "01 / Substance 3D Painter 直接算圖" : "01 / Substance 3D Painter Direct Renders",
         title: zh ? "外星戰士精雕金漆裝甲半身像" : "Ornate Alien Warrior Bust — Multi-Angle Stills",
-        sub: zh ? "全流程於 Substance 3D Painter 完成貼圖與影棚算圖，細膩展現皮膚皺摺、金屬舊化與繁複金飾浮雕。" : "Textured and rendered entirely inside Substance 3D Painter, highlighting weathered alien skin, tarnished gold filigree, and layered armor plating.",
+        sub: zh ? "在 Substance 3D Painter 中完成全流程貼圖與影棚算圖，細膩展現皮膚皺摺、金屬舊化與繁複金飾浮雕。" : "Textured and rendered entirely inside Substance 3D Painter, highlighting weathered alien skin, tarnished gold filigree, and layered armor plating.",
         type: "gallery",
         items: work.beautyRenders,
         cols: 3,
@@ -666,7 +666,7 @@
       });
       chapters.push({
         id: "sec-painter",
-        nav: zh ? "02 SP 視口 (2)" : "02 Painter Viewport (2)",
+        nav: zh ? "02 Substance Painter 視口 (2)" : "02 Painter Viewport (2)",
         kicker: zh ? "02 / Substance 3D Painter 實時視口" : "02 / Substance 3D Painter Viewport",
         title: zh ? "PBR 材質球與燈光調校視口" : "PBR Material Stack & Viewport Lookdev",
         sub: zh ? "展示實際材質圖層結構與實時算圖視口效果。" : "Live Substance 3D Painter viewport captures inspecting metallic roughness breakup and lighting response.",
@@ -747,7 +747,7 @@
       const vidById = (id) => (work.videos || []).find((v) => v.id === id);
       chapters.push({
         id: "sec-agent11",
-        nav: zh ? "01 Agent11 (影片 + 9)" : "01 Agent11 (Video + 9)",
+        nav: zh ? "01 Agent11 (影片 + 9 圖)" : "01 Agent11 (Video + 9 Images)",
         kicker: zh ? "01 / 角色 01 — Agent11" : "01 / Character 01 — Agent11",
         title: zh ? "Agent11：角色動畫、精渲、表情原畫與拓撲" : "Agent11 — Animation, Lookdev, Expressions & Topology",
         sub: zh ? "完整呈現 Agent11 角色動畫演示、未來科技緊身戰衣、全息平板道具、概念表情設定、Substance Painter 貼圖與乾淨關節布線。" : "Complete pipeline for Agent11—character animation reel, sci-fi tech-suit lookdev with holographic tablet, expression concept sheet, Substance Painter texture stack, ZBrush sculpt, and deformation topology.",
@@ -759,7 +759,7 @@
       });
       chapters.push({
         id: "sec-director",
-        nav: zh ? "02 Director (影片 + 3D + 12)" : "02 Director (Video + 3D + 12)",
+        nav: zh ? "02 Director (影片 + 3D + 12 圖)" : "02 Director (Video + 3D + 12 Images)",
         kicker: zh ? "02 / 角色 02 — Director" : "02 / Character 02 — Director",
         title: zh ? "Director：角色動畫、即時 3D 檢視、精渲與線框" : "Director — Animation, 3D Viewer, Renders & Wireframes",
         sub: zh ? "完整收錄 Director 角色動畫展示、頁面內建 Sketchfab 即時 3D 模型、多角度精渲、設定稿、ZBrush 高模、Substance Painter UV 貼圖與動畫級拓撲布線。" : "Full character suite for Director—animation showcase, embedded interactive Sketchfab 3D model, final posed renders, studio turnaround concept, ZBrush sculpt, Substance Painter UVs, and animation-ready wireframes.",
@@ -772,7 +772,7 @@
       });
       chapters.push({
         id: "sec-charx",
-        nav: zh ? "03 Character X (影片 + 8)" : "03 Character X (Video + 8)",
+        nav: zh ? "03 Character X (影片 + 8 圖)" : "03 Character X (Video + 8 Images)",
         kicker: zh ? "03 / 角色 03 — Character X" : "03 / Character 03 — Character X",
         title: zh ? "Character X：角色動畫、多角度轉台與 ZBrush 雕刻" : "Character X — Animation, Turnaround & ZBrush Sculpt",
         sub: zh ? "呈現街頭風格角色 X 的動態動畫展示、T-Pose 轉台、動態姿勢、原畫探索與 ZBrush 高模雕刻流程。" : "Stylized street-wear character X presented with its animation showcase, full turnaround angles, posed turntable, concept explorations, and ZBrush high-poly sculpt.",
@@ -833,7 +833,7 @@
         nav: zh ? "02 UE 實景 (8)" : "02 Unreal Renders (8)",
         kicker: zh ? "02 / Unreal Engine 場景佈置與燈光" : "02 / Unreal Engine Set Dressing & Lighting",
         title: zh ? "復古加油站、植被前景與日光構圖" : "Roadside Gas Station & Daylight Stills",
-        sub: zh ? "善用植被前景遮罩、老式加油機與公路標牌營造真實寫意的戶外電影鏡頭。" : "Layered foreground foliage, vintage fuel pumps, and crisp sunlight angles crafting cinematic roadside compositions.",
+        sub: zh ? "善用植被前景構圖、老式加油機與公路標牌營造真實寫意的戶外電影鏡頭。" : "Layered foreground foliage, vintage fuel pumps, and crisp sunlight angles crafting cinematic roadside compositions.",
         type: "gallery",
         items: work.unrealRenders,
         cols: 3
@@ -871,7 +871,7 @@
         nav: zh ? "01 叢林與載具 (12)" : "01 Stylized Jungle (12)",
         kicker: zh ? "01 / Unreal Engine 熱帶叢林與載具貼圖" : "01 / Unreal Engine Stylized Jungle & Vehicle",
         title: zh ? "樹冠體積光、六輪越野車與林道氛圍" : "Volumetric God Rays, Textured 6×6 & Trails",
-        sub: zh ? "於 Substance 3D Painter 繪製風格化越野車貼圖，並於 Unreal Engine 搭建高密度熱帶植栽與體積光氛圍。" : "Custom-textured 6×6 jungle vehicle staged inside a lush Unreal Engine stylized biome with volumetric canopy sunbeams.",
+        sub: zh ? "在 Substance 3D Painter 中繪製風格化越野車貼圖，並在 Unreal Engine 中搭建高密度熱帶植栽與體積光氛圍。" : "Custom-textured 6×6 jungle vehicle staged inside a lush Unreal Engine stylized biome with volumetric canopy sunbeams.",
         type: "gallery",
         items: work.unrealRenders,
         cols: 3
@@ -918,7 +918,7 @@
         nav: zh ? "01 UE 參數示範" : "01 UE Slider Demo",
         kicker: zh ? "01 / Substance Designer → Unreal Engine 即時調控" : "01 / Live SBSAR Sliders in Unreal Engine",
         title: zh ? "紅磚排列、水泥剝落與色調即時變化" : "Parametric Brick, Cement & Color Weathering",
-        sub: zh ? "完整演示於 Unreal Engine 內透過 SBSAR 參數滑桿數秒切換不同風化程度的紅磚牆面。" : "Real-time demonstration inside Unreal Engine adjusting brick patterns, peeling plaster, and mortar weathering via SBSAR sliders.",
+        sub: zh ? "完整演示在 Unreal Engine 內透過 SBSAR 參數滑桿數秒切換不同風化程度的紅磚牆面。" : "Real-time demonstration inside Unreal Engine adjusting brick patterns, peeling plaster, and mortar weathering via SBSAR sliders.",
         type: "videos",
         items: work.videos
       });
@@ -951,7 +951,7 @@
         nav: zh ? "01 材質轉台影片" : "01 Material Turntable",
         kicker: zh ? "01 / Unreal Engine 即時材質轉台" : "01 / Real-Time Unreal Engine Turntable",
         title: zh ? "鏽蝕波浪鐵皮與舊木板動態光影檢視" : "Corrugated Rust Iron & Timber — Live Render",
-        sub: zh ? "於 Unreal Engine 檢視波浪鐵皮高光反射、鐵鏽粗糙度變化與木紋立體感。" : "Real-time Unreal Engine lighting sweep validating metallic sheen, matte rust breakup, and wood grain relief.",
+        sub: zh ? "在 Unreal Engine 中檢視波浪鐵皮高光反射、鐵鏽粗糙度變化與木紋立體感。" : "Real-time Unreal Engine lighting sweep validating metallic sheen, matte rust breakup, and wood grain relief.",
         type: "videos",
         items: work.videos
       });
@@ -960,7 +960,7 @@
         nav: zh ? "02 材質預覽 (3)" : "02 Material Previews (3)",
         kicker: zh ? "02 / 3D 幾何與 2D 無縫貼圖預覽" : "02 / 3D Surface & 2D Tileable Previews",
         title: zh ? "圓柱算圖、立方體轉角與無縫平鋪檢視" : "Cylinder Render, Cube Relief & 2D Tileable Map",
-        sub: zh ? "完整呈現鍍鋅鐵皮波紋、工業螺栓固定件與老化木框的複合材質層次。" : "Composite material breakdown showing corrugated iron ridges, bolt fasteners, oxidation rust, and aged wood framing.",
+        sub: zh ? "完整呈現鍍鋅鐵皮波紋、工業螺栓固定件與老化木框的複合材質層次。" : "Composite material breakdown showing corrugated iron ridges, bolt fasteners, rust, and aged wood framing.",
         type: "gallery",
         items: work.materialRenders,
         cols: 3
@@ -984,7 +984,7 @@
         nav: zh ? "01 鏽蝕對比 (3)" : "01 Rust Compare (3)",
         kicker: zh ? "01 / 研究 01 — Retail Fridge 智能鏽蝕材質" : "01 / Study 01 — Retail Fridge Smart Rust Material",
         title: zh ? "全新潔淨 ↔ 自研智能鏽蝕材質 同機位拖拽對比" : "Clean Factory vs. Custom Rust Smart Material Slider",
-        sub: zh ? "拖曳滑塊即時檢視三個機位下，於 Substance 3D Painter 自研智能鏽蝕材質球對烤漆剝落與邊緣鏽蝕的表現（模型來源：Adobe 免費範例資產）。" : "Drag horizontally across three aligned camera angles to compare clean factory paint against the custom Substance 3D Painter Rust Smart Material (base mesh: Adobe sample asset).",
+        sub: zh ? "拖曳滑塊即時檢視三個機位下，在 Substance 3D Painter 中自研智能鏽蝕材質球對烤漆剝落與邊緣鏽蝕的表現（模型來源：Adobe 免費範例資產）。" : "Drag horizontally across three aligned camera angles to compare clean factory paint against the custom Substance 3D Painter Rust Smart Material (base mesh: Adobe sample asset).",
         type: "compare",
         compare: work.fridgeCompare
       });
@@ -999,10 +999,10 @@
       });
       chapters.push({
         id: "sec-smg45",
-        nav: zh ? "03 SMG-45 (3D + 9)" : "03 SMG-45 (3D + 9)",
+        nav: zh ? "03 SMG-45 (3D + 9 圖)" : "03 SMG-45 (3D + 9 Images)",
         kicker: zh ? "03 / 研究 02 — SMG-45 戰術槍械表面表現" : "03 / Study 02 — SMG-45 Weapon Lookdev",
         title: zh ? "即時 3D 檢視與霧黑古銅、橄欖綠、城市數碼三套塗裝" : "Interactive 3D Viewer & Three Tactical Finishes",
-        sub: zh ? "可直接於頁面拖曳旋轉 Sketchfab 即時 3D 模型，並檢視於 Adobe 範例 SMG-45 模型上調校的三組寫實金屬磨損與迷彩塗裝。" : "Orbit and inspect the live Sketchfab 3D model directly below, followed by three distinct realistic weapon finishes authored in Substance 3D Painter across Adobe’s SMG-45 sample mesh.",
+        sub: zh ? "可直接在頁面拖曳旋轉 Sketchfab 即時 3D 模型，並檢視在 Adobe 範例 SMG-45 模型上調校的三組寫實金屬磨損與迷彩塗裝。" : "Orbit and inspect the live Sketchfab 3D model directly below, followed by three distinct realistic weapon finishes authored in Substance 3D Painter across Adobe’s SMG-45 sample mesh.",
         type: "sketchfab-gallery",
         sketchfab: work.sketchfab,
         items: work.smgRenders,
@@ -1012,7 +1012,7 @@
         id: "sec-stylized",
         nav: zh ? "04 風格化貼圖 (12)" : "04 Stylized Texturing (12)",
         kicker: zh ? "04 / 研究 03 — 風格化角色織品、針腳與毛皮" : "04 / Study 03 — Stylized Fabric, Stitching & Fur",
-        title: zh ? "微距布紋刺繡、SP 視口與六款風格化角色精選" : "Fabric Macros, Painter Viewports & Character Roster",
+        title: zh ? "微距布紋刺繡、Substance Painter 視口與六款風格化角色精選" : "Fabric Macros, Painter Viewports & Character Roster",
         sub: zh ? "負責所有交付角色之材質設定與貼圖繪製，精選呈現帽飾編織微距、金屬法老頭冠與風格化毛皮表現。" : "Curated lookdev showcase across six stylized cat and dog characters, highlighting woven hat macros, gilded Egyptian headdresses, and soft stylized fur.",
         type: "gallery",
         items: work.stylizedRenders,
@@ -1049,12 +1049,20 @@
     }
 
     // Collect every lightboxable image across all galleries for seamless prev/next browsing
+    const zh = getLang() === "zh";
+    function itemLabel(item) {
+      if (!item) return t(WORK.title);
+      if (zh && item.labelZh) return item.labelZh;
+      return t(item.label) || t(WORK.title);
+    }
+
     const allLightboxItems = [];
     function registerGallery(items) {
       return items.map((item) => {
         const idx = allLightboxItems.length;
-        allLightboxItems.push({ src: item.src, label: item.label || t(WORK.title) });
-        return { ...item, lbIdx: idx };
+        const caption = itemLabel(item);
+        allLightboxItems.push({ src: item.src, label: caption });
+        return { ...item, displayLabel: caption, lbIdx: idx };
       });
     }
 
@@ -1081,10 +1089,10 @@
             ${reg.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame ${aspectClass}">
-                  <img src="${esc(img.src)}" alt="${esc(img.label)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
                 </div>
                 <figcaption class="thumb-cap">
-                  <span>${esc(img.label)}</span>
+                  <span>${esc(img.displayLabel)}</span>
                   <span class="mono" style="opacity:0.55;font-size:0.7rem;">⤢</span>
                 </figcaption>
               </figure>`).join("")}
@@ -1097,10 +1105,10 @@
             ${regLineup.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame">
-                  <img src="${esc(img.src)}" alt="${esc(img.label)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
                 </div>
                 <figcaption class="thumb-cap">
-                  <span>${esc(img.label)}</span>
+                  <span>${esc(img.displayLabel)}</span>
                   <span class="mono" style="opacity:0.55;font-size:0.7rem;">⤢</span>
                 </figcaption>
               </figure>`).join("")}
@@ -1109,10 +1117,10 @@
             ${regRest.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame">
-                  <img src="${esc(img.src)}" alt="${esc(img.label)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
                 </div>
                 <figcaption class="thumb-cap">
-                  <span>${esc(img.label)}</span>
+                  <span>${esc(img.displayLabel)}</span>
                   <span class="mono" style="opacity:0.55;font-size:0.7rem;">⤢</span>
                 </figcaption>
               </figure>`).join("")}
@@ -1144,7 +1152,7 @@
         const sfBlock = sf ? `
           <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <span style="font-size:0.9rem;font-weight:500;">Sketchfab 3D Interactive Viewer</span>
+              <span style="font-size:0.9rem;font-weight:500;">${zh ? "Sketchfab 3D 即時互動檢視" : "Sketchfab 3D Interactive Viewer"}</span>
               <a href="${esc(sf.url)}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem;color:var(--site-accent);text-decoration:underline;text-underline-offset:4px;">
                 ${esc(ui("work_open_sf"))}
               </a>
@@ -1165,10 +1173,10 @@
             ${reg.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame ${aspectClass}">
-                  <img src="${esc(img.src)}" alt="${esc(img.label)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
                 </div>
                 <figcaption class="thumb-cap">
-                  <span>${esc(img.label)}</span>
+                  <span>${esc(img.displayLabel)}</span>
                   <span class="mono" style="opacity:0.55;font-size:0.7rem;">⤢</span>
                 </figcaption>
               </figure>`).join("")}
@@ -1232,10 +1240,10 @@
             ${reg.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame ${aspectClass}">
-                  <img src="${esc(img.src)}" alt="${esc(img.label)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
                 </div>
                 <figcaption class="thumb-cap">
-                  <span>${esc(img.label)}</span>
+                  <span>${esc(img.displayLabel)}</span>
                   <span class="mono" style="opacity:0.55;font-size:0.7rem;">⤢</span>
                 </figcaption>
               </figure>`).join("")}

@@ -2405,6 +2405,10 @@ button {
 
 .compare-badge--l { left: 14px; }
 .compare-badge--r { right: 14px; }
+.sku-panel .compare-badge {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
 
 .angle-tabs {
   display: flex;

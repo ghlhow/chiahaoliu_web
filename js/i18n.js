@@ -13,7 +13,7 @@
       nav_resume: "Resume",
       nav_contact: "Contact",
 
-      hero_eyebrow: "Senior 3D Artist · 10+ Years",
+      hero_eyebrow: "Senior 3D Artist · 15+ Years",
       hero_title: "Environments, Hard-Surface & Commercial CGI",
       hero_desc: "Historical 3D reconstruction, hard-surface vehicles, procedural materials, and commercial CGI.",
       hero_cta_works: "Works",
@@ -22,7 +22,7 @@
       hero_cta_resume: "Resume",
 
       cred_exp_label: "Industry Experience",
-      cred_exp_val: "10+ Years · Senior & Lead",
+      cred_exp_val: "15+ Years · Senior & Lead",
       cred_studios_label: "Studios & Organizations",
       cred_studios_val: "Histoury · UChicago · YOU42 · Kiz",
       cred_edu_label: "Education",
@@ -61,7 +61,7 @@
         "Historical 3D reconstruction & modular architecture with trim sheets, baked lighting, and mobile AR draw-call budgets (Unity / Unreal Engine).",
         "Production hard-surface vehicles, weapons, and hero props in Autodesk Maya Sub-D, Blender, and ZBrush with clean game-ready topology and UVs.",
         "Custom procedural Substance 3D Designer (.SBSAR) generators for rapid non-destructive variation across environments and vehicles.",
-        "10+ years of Art Direction, Lead Environment Artist oversight, lighting mood calibration, and cross-disciplinary pipeline leadership."
+        "15+ years of Art Direction, Lead Environment Artist oversight, lighting mood calibration, and cross-disciplinary pipeline leadership."
       ],
       cap_comm_tag: "Track 02 · Consumer Brands & Design Agencies",
       cap_comm_title: "Commercial Product CGI & Architectural Visualization",
@@ -113,7 +113,8 @@
       resume_summary_title: "Professional Summary",
       resume_skills_title: "Core Skills & Toolchain",
       resume_exp_title: "Professional Experience",
-      resume_edu_title: "Education & Eligibility",
+      resume_edu_title: "Education",
+      resume_add_title: "Additional Information",
 
       footer_copy: "© 2026 ChiaHao Liu · Senior 3D Artist"
     },
@@ -124,7 +125,7 @@
       nav_resume: "履歷",
       nav_contact: "聯絡合作",
 
-      hero_eyebrow: "資深 3D 美術師 · 10+ 年業界經驗",
+      hero_eyebrow: "資深 3D 美術師 · 15+ 年業界經驗",
       hero_title: "環境場景、硬表面與商業 CGI",
       hero_desc: "古羅馬歷史 3D 重建、硬表面載具、程序化材質與商業產品視覺。",
       hero_cta_works: "作品集",
@@ -133,7 +134,7 @@
       hero_cta_resume: "履歷",
 
       cred_exp_label: "業界年資",
-      cred_exp_val: "10+ 年 · 資深與主美經歷",
+      cred_exp_val: "15+ 年 · 資深與主美經歷",
       cred_studios_label: "合作工作室與機構",
       cred_studios_val: "Histoury · 芝加哥大學 · YOU42 · Kiz",
       cred_edu_label: "學歷背景",
@@ -172,7 +173,7 @@
         "古羅馬歷史建築 3D 重建與模組化場景製作，精通 Trim Sheet、燈光烘焙與 Unity / Unreal 行動端效能預算控管。",
         "使用 Autodesk Maya Sub-D、Blender 與 ZBrush 打造遊戲級載具、硬表面道具與乾淨拓撲布線／UV 拆分。",
         "開發客製化 Substance 3D Designer（.SBSAR）參數化材質工具，大幅提升大場景與多塗裝資產迭代效率。",
-        "具備 10+ 年 Art Direction、Lead Environment Artist 與跨部門管線協作領導經驗。"
+        "具備 15+ 年 Art Direction、Lead Environment Artist 與跨部門管線協作領導經驗。"
       ],
       cap_comm_tag: "軌道 02 · 消費品牌與工業設計團隊",
       cap_comm_title: "商業產品 3D CGI 與建築空間表現",
@@ -208,8 +209,8 @@
       work_back: "← 返回作品集",
       work_prev: "上一個作品",
       work_next: "下一個作品",
-      work_watch_yt: "於 YouTube 觀看 ↗",
-      work_open_sf: "於 Sketchfab 開啟 ↗",
+      work_watch_yt: "在 YouTube 觀看 ↗",
+      work_open_sf: "在 Sketchfab 開啟 ↗",
       work_drag_hint: "水平拖曳滑塊，或使用鍵盤 ← / → 方向鍵進行對比",
       work_single_mode: "單色高清模式",
       work_split_mode: "雙色並排對比",
@@ -224,7 +225,8 @@
       resume_summary_title: "專業簡介",
       resume_skills_title: "核心專長與工具鏈",
       resume_exp_title: "專業工作經歷",
-      resume_edu_title: "學歷與工作資格",
+      resume_edu_title: "學歷背景",
+      resume_add_title: "補充資訊",
 
       footer_copy: "© 2026 ChiaHao Liu · 資深 3D 美術師"
     }
