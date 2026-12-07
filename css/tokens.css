@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ChiaHao Liu Portfolio — Design Tokens & 6-Palette Theme System
-   Marmoset Toolbag / Braun / Leica / Grading Suite Aesthetic
+   ChiaHao Liu Portfolio — Design Tokens & Locked 2-Theme System
+   Marmoset Toolbag / DaVinci Resolve / Braun-Leica Grading Suite Aesthetic
    ========================================================================== */
 
 :root {
@@ -16,25 +16,25 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 1. Warm Bronze — Default */
-[data-theme="warm-bronze"],
+/* 1. Graphite Charcoal — Default (Grading Suite Neutral Dark) */
+[data-theme="graphite-charcoal"],
 :root {
-  --site-bg: #0B0C0F;
-  --site-surface: #13151B;
-  --site-surface-2: #1A1D26;
-  --site-nav-bg: rgba(11, 12, 15, 0.88);
-  --site-border: rgba(255, 255, 255, 0.09);
-  --site-border-strong: rgba(255, 255, 255, 0.20);
-  --site-ink: #F3F0EA;
-  --site-ink-muted: #9A9EA9;
-  --site-ink-dim: #686D7A;
+  --site-bg: #1A1B1E;
+  --site-surface: #24262B;
+  --site-surface-2: #2E3138;
+  --site-nav-bg: rgba(26, 27, 30, 0.90);
+  --site-border: rgba(255, 255, 255, 0.10);
+  --site-border-strong: rgba(255, 255, 255, 0.22);
+  --site-ink: #F2F3F5;
+  --site-ink-muted: #A4A8B2;
+  --site-ink-dim: #777C88;
   --site-accent: #CFA87C;
   --site-accent-hover: #E2BE95;
-  --site-accent-soft: rgba(207, 168, 124, 0.14);
-  --site-accent-ink: #0E0F12;
-  --site-hero-accent: #CFA87C;
-  --site-tag-bg: rgba(255, 255, 255, 0.05);
-  --site-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --site-accent-soft: rgba(207, 168, 124, 0.15);
+  --site-accent-ink: #141518;
+  --site-hero-accent: #D7B489;
+  --site-tag-bg: rgba(255, 255, 255, 0.06);
+  --site-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
 }
 
 /* 2. Gallery Light */

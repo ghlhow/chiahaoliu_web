@@ -4,7 +4,7 @@ These rules apply automatically to every conversation in this workspace. Always 
 
 ## 1. Locked Design, Theme & Language Standards
 - **Aesthetic**: Minimalist dark-gallery / Marmoset Toolbag / Braun-Leica editorial precision (`1px` hairlines, tabular-nums monospace indices, clean framing). Never use cheap blue/purple gradients, neon glow borders, or particle backgrounds.
-- **Themes (Locked to 2)**: Default is **`warm-bronze`** (`#0B0C0F` / `#13151B` / accent `#CFA87C`); switcher in header only offers **`Bronze` (`warm-bronze`)** and **`Light` (`light`)**. Do not re-add the earlier 6-theme switcher unless explicitly requested.
+- **Themes (Locked to 2)**: Default is **`graphite-charcoal`** (`#1A1B1E` / `#24262B` / accent `#CFA87C`); switcher in header only offers **`Dark` / `深色` (`graphite-charcoal`)** and **`Light` / `淺色` (`light`)**. Do not re-add the earlier multi-theme switcher unless explicitly requested.
 - **Bilingual (`EN` + `繁體中文`)**: Default language is **English (`en`)**. Chinese UI, copy, titles, summaries, and chapter labels MUST be written in **Traditional Chinese (`繁體中文`)** — never Simplified Chinese on the website.
 - **Zero External Dev Dependencies & Zero Base64**: Pure native HTML5 + CSS (`css/tokens.css`, `css/site.css`) + Vanilla JS (`js/`). Never embed `data:image/` Base64 into production HTML/JS, and never reference `gstatic.com/antigravity/web/dev/tailwindcss.min.js`.
 - **Contact & Privacy**:
@@ -29,4 +29,21 @@ Every project has **1 primary category** (no duplicate URLs) and a `track` (`stu
    - Reuse shared widgets from `js/components.js` (`SiteUI.Lightbox`, `SiteUI.renderDragSlider`, `SiteUI.renderSkuConfigurator`, `SiteUI.initScrollSpy`), `youtube-nocookie.com` embeds with YouTube fallback links, and Sketchfab embeds when applicable.
 4. **Verification**:
    - Validate `projects.json` syntax and confirm all referenced `assets/...` files exist (0 missing).
-   - Preview locally via `preview.ps1` (`http://localhost:8088/`) and verify 0 console errors, 0 broken images, both `EN` and `繁中`, and both `Bronze` and `Light` themes.
+   - Preview locally via `preview.ps1` (`http://localhost:8088/`) and verify 0 console errors, 0 broken images, both `EN` and `繁中`, and both `Dark` and `Light` themes.
+
+## 4. Historical 3D Reconstruction Standard (Histoury Inc. / Portyl App)
+Applies to flagship slots `01 Rome`, `02 Herculaneum`, and `03 Pompeii` (reference benchmark: coworker Olga Rudi's ArtStation showcase for Portyl / Histoury Inc.):
+
+- **Studio & Product Attribution**: Attribute work to the **Portyl** app by **Histoury Inc.** (`https://histoury.com/`), clearly framed as real-time **Mobile XR / AR** production in **Unity**.
+- **Multi-Location Structure**: Each city flagship page groups multiple historical sites/locations via the **Sticky Chapter Jump Bar** (e.g., `01 Location A · 02 Location B · ...`). Include site name, historical era (e.g., `~79 AD`), and core pipeline role in headings/subtitles.
+- **Required Editorial & Credibility Beats (Bilingual `EN` + `繁體中文`)**:
+  1. **Mobile Performance & Lighting Budget**: Explicitly state real-time mobile constraints (e.g., target `30 FPS`, baked lightmap budget such as `1× 1K lightmap`, modular trim sheets) so Art Directors evaluate work under mobile XR budgets rather than offline CGI standards.
+  2. **Specific AR Production Workflows**: Highlight real-world pipeline tasks such as **matching architectural proportions with archaeological scan scenes** (`Matching proportions with scan scene`), modular trim construction, and Unity in-engine setup (lighting, particles, set dressing).
+  3. **Explicit Personal Ownership**: Provide concise bullet points per location stating exactly what ChiaHao was responsible for.
+  4. **Transparent Team & Shared Asset Disclaimer**: Clearly note which supporting elements came from teammates or marketplace packs (e.g., generic props, foliage, or specific statues/columns/trims) — essential AAA/studio etiquette that strengthens credibility.
+  5. **Raw In-Engine Authenticity**: Note when renders are captured directly from the Unity editor with **no AI or external post-processing**.
+  6. **Restored Historical Highlights**: Call out key reconstructed monuments, artworks, or artifacts in each site for storytelling depth.
+- **Metadata Strip & Visual Presentation**:
+  - **4-Column Executive Metadata Strip**: Standardize around `Product / Studio` (`Portyl App · Histoury Inc.`), `Platform & Budget` (`Mobile XR · 30 FPS`), `Engine & Lighting` (`Unity · Baked Lightmaps`), and `My Role`.
+  - **Rhythm & Interactivity**: Alternate Unity beauty shots with corresponding **PBR Material / Hero Prop Breakdowns** (Lit / Albedo / Roughness / Normal). Whenever same-camera pairs exist, upgrade static splits to interactive `SiteUI.renderDragSlider` comparisons (**Ruins / Scan ↔ 3D Reconstruction**, or **Final Lit ↔ Breakdown**).
+- **New-Conversation Intake Checklist**: Whenever a new conversation begins building `Rome`, `Herculaneum`, or `Pompeii`, confirm with the user before writing copy: (1) list of locations & historical eras, (2) exact personal responsibilities vs. team/marketplace assets per location, (3) actual engine/mobile specs (FPS, lightmap size, etc.), and (4) whether images are raw Unity captures and whether scan/ruins-to-reconstruction slider pairs are available.

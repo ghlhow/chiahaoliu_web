@@ -4,10 +4,10 @@
 
 (function () {
   const THEME_KEY = "chl_theme";
-  const DEFAULT_THEME = "warm-bronze";
+  const DEFAULT_THEME = "graphite-charcoal";
 
   const THEMES = [
-    { id: "warm-bronze", swatch: "#CFA87C", en: "Bronze", zh: "暖金屬" },
+    { id: "graphite-charcoal", swatch: "#24262B", border: "#CFA87C", en: "Dark", zh: "深色" },
     { id: "light", swatch: "#F4F2ED", border: "#999", en: "Light", zh: "淺色" }
   ];
 
