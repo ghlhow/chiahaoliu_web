@@ -73,10 +73,14 @@ button {
 .scroll-anchor { scroll-margin-top: 124px; }
 
 /* ---------- Sticky Global Header ---------- */
-.site-header {
+#site-header-mount {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
+}
+
+.site-header {
+  position: relative;
   background: var(--site-nav-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -2642,6 +2646,7 @@ button {
     background: #FFFFFF !important;
     color: #111111 !important;
   }
+  #site-header-mount,
   .site-header,
   .no-print,
   .site-footer {
