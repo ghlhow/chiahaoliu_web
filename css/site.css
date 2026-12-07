@@ -54,6 +54,10 @@ button {
   .container { padding-inline: 32px; }
 }
 
+@media (min-width: 1280px) {
+  .container { padding-inline: 48px; }
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -668,11 +672,31 @@ button {
   gap: 8px;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 700px) {
   .cat-strips {
     flex-direction: row;
+    height: 310px;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 960px) {
+  .cat-strips {
     height: 360px;
     gap: 8px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cat-strips {
+    height: 410px;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cat-strips {
+    height: 450px;
   }
 }
 
@@ -710,6 +734,17 @@ button {
 .cat-strips--dense.has-hover .cat-strip.is-expanded {
   flex-grow: 5.8;
   border-color: var(--site-accent);
+}
+
+/* iPad portrait (700-959px): expand dense 7-8 rows slightly wider when tapped */
+@media (min-width: 700px) and (max-width: 959px) {
+  .cat-strips--dense.has-hover .cat-strip {
+    flex-grow: 0.42;
+  }
+
+  .cat-strips--dense.has-hover .cat-strip.is-expanded {
+    flex-grow: 6.8;
+  }
 }
 
 .cat-strips.has-hover .cat-strip:not(.is-expanded) .pillar-img {
@@ -941,7 +976,7 @@ button {
 .hero-reveal-stage {
   position: relative;
   width: 100%;
-  height: clamp(320px, 46vw, 520px);
+  height: clamp(340px, 44vw, 640px);
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--site-border-strong);
@@ -2323,6 +2358,7 @@ button {
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
+  max-height: 78vh;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #000;
@@ -2341,6 +2377,7 @@ button {
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
+  max-height: 78vh;
   border-radius: var(--radius-md);
   overflow: hidden;
   user-select: none;
@@ -2493,6 +2530,7 @@ button {
 .sku-stage {
   position: relative;
   aspect-ratio: 16 / 9;
+  max-height: 78vh;
   background: #0F1014;
   overflow: hidden;
 }

@@ -292,17 +292,19 @@
       `;
     }).join("");
 
-    // Bind silky hover / tap expand per row
+    // Bind silky hover (mouse) / tap-to-expand (iPad/touch) per row
     mount.querySelectorAll("[data-strip-row]").forEach((row) => {
       const strips = Array.from(row.querySelectorAll(".cat-strip"));
 
       strips.forEach((strip) => {
-        strip.addEventListener("mouseenter", () => {
+        strip.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse") return;
           row.classList.add("has-hover");
           strips.forEach((el) => el.classList.toggle("is-expanded", el === strip));
         });
 
         strip.addEventListener("focusin", () => {
+          if (!strip.matches(":focus-visible")) return;
           row.classList.add("has-hover");
           strips.forEach((el) => el.classList.toggle("is-expanded", el === strip));
         });
@@ -330,7 +332,8 @@
         });
       });
 
-      row.addEventListener("mouseleave", () => {
+      row.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
         row.classList.remove("has-hover");
         strips.forEach((el) => el.classList.remove("is-expanded"));
       });
