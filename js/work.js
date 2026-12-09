@@ -655,7 +655,7 @@
     if (work.id === "warrior-m54") {
       chapters.push({
         id: "sec-beauty",
-        nav: zh ? "01 精渲畫廊 (7)" : "01 Beauty Renders (7)",
+        nav: zh ? "01 精渲畫廊 (6)" : "01 Beauty Renders (6)",
         kicker: zh ? "01 / Substance 3D Painter 直接算圖" : "01 / Substance 3D Painter Direct Renders",
         title: zh ? "外星戰士精雕金漆裝甲半身像" : "Ornate Alien Warrior Bust — Multi-Angle Stills",
         sub: zh ? "在 Substance 3D Painter 中完成全流程貼圖與影棚算圖，細膩展現皮膚皺摺、金屬舊化與繁複金飾浮雕。" : "Textured and rendered entirely inside Substance 3D Painter, highlighting weathered alien skin, tarnished gold filigree, and layered armor plating.",
@@ -1043,7 +1043,7 @@
           <div class="container chapter-nav-inner no-scrollbar">
             <a href="index.html#sec-works" class="chap-link" style="color:var(--site-ink-muted);">${esc(ui("work_back"))}</a>
             <span style="opacity:0.25;">|</span>
-            ${chapters.map((ch) => `<a href="#${ch.id}" data-chapter="${ch.id}" class="chap-link">${esc(ch.nav)}</a>`).join("")}
+            ${chapters.map((ch) => `<a href="#${ch.id}" data-chapter="${ch.id}" class="chap-link">${esc(ch.nav.replace(/^\d+\s+/, ""))}</a>`).join("")}
           </div>
         </nav>`;
     }
@@ -1270,12 +1270,9 @@
         inner = `<div id="mount-sku-${ch.id}"></div>`;
       }
 
-      const chNum = String(chapters.indexOf(ch) + 1).padStart(2, "0");
-
       return `
         <section id="${ch.id}" class="scroll-anchor">
           <div class="work-sec-head">
-            <span class="mono work-sec-num">${chNum}</span>
             <h2 class="work-sec-title">${esc(ch.title)}</h2>
           </div>
           ${inner}
@@ -1296,7 +1293,6 @@
           <div class="container hero-content">
             <div class="hero-grid">
               <div>
-                <p class="hero-eyebrow">Work ${esc(WORK.code)} &nbsp;·&nbsp; ${esc(t(WORK.categoryLabel))}</p>
                 <h1 class="hero-title">${esc(t(WORK.title))}</h1>
                 ${bodySummaryHtml}
                 ${creditsHtml}
@@ -1373,7 +1369,7 @@
     WORK = DATA.works.find((w) => w.id === id && w.status === "ready")
       || DATA.works.find((w) => w.status === "ready");
 
-    window.SiteTheme.renderHeader({ active: "work", crumb: WORK ? `/ Works / ${WORK.code}` : "" });
+    window.SiteTheme.renderHeader({ active: "work" });
     window.SiteTheme.renderFooter();
 
     if (!WORK) {

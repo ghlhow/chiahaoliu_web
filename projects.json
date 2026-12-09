@@ -1286,7 +1286,7 @@
       "tier": "flagship",
       "category": "characters",
       "track": "studio",
-      "cover": "assets/works/warrior-m54/web/beauty_01_front_hero.jpg",
+      "cover": "assets/works/warrior-m54/web/beauty_04_right_profile.jpg",
       "title": {
         "en": "Warrior M54",
         "zh": "Warrior M54 裝甲戰士"
@@ -1307,22 +1307,21 @@
       "badges": [
         { "en": "ZBrush High-Poly", "zh": "ZBrush 精雕高模" },
         { "en": "Painter Direct Render", "zh": "Painter 直接算圖" },
-        { "en": "15 Stills", "zh": "15 張圖" }
+        { "en": "14 Stills", "zh": "14 張圖" }
       ],
       "metadata": [
         { "label": { "en": "High-Poly Sculpt", "zh": "高模精雕" }, "value": { "en": "ZBrush (Organic & Armor)", "zh": "ZBrush 皮膚與浮雕裝甲" } },
         { "label": { "en": "Texturing & Render", "zh": "貼圖與算圖" }, "value": { "en": "100% Substance 3D Painter", "zh": "100% Substance 3D Painter" } },
         { "label": { "en": "Key Focus", "zh": "核心重點" }, "value": { "en": "Engraved Gold · Skin Pore Detail", "zh": "浮雕金漆 · 皮膚毛孔細節" } },
-        { "label": { "en": "Deliverables", "zh": "展示內容" }, "value": { "en": "7 Beauty · 2 Painter · 4 Sculpt · 2 Wireframes", "zh": "7 精渲 · 2 Painter · 4 白模 · 2 線框" } }
+        { "label": { "en": "Deliverables", "zh": "展示內容" }, "value": { "en": "6 Beauty · 2 Painter · 4 Sculpt · 2 Wireframes", "zh": "6 精渲 · 2 Painter · 4 白模 · 2 線框" } }
       ],
       "beautyRenders": [
-        { "id": "b1", "label": "01 Front Elevation — Ornate Gilded Armor & Visage", "labelZh": "01 正面立視 — 精雕金漆裝甲與面部", "src": "assets/works/warrior-m54/web/beauty_01_front_hero.jpg" },
+        { "id": "b1", "label": "01 Right Side Profile — Cranial Horn & Collar", "labelZh": "01 右側輪廓 — 頭角與頸甲結構", "src": "assets/works/warrior-m54/web/beauty_04_right_profile.jpg" },
         { "id": "b2", "label": "02 Front-Right 3/4 — Helmet Filigree & Pauldron", "labelZh": "02 前右 3/4 — 頭盔雕花與肩甲", "src": "assets/works/warrior-m54/web/beauty_02_front_r34.jpg" },
         { "id": "b3", "label": "03 Front-Left 3/4 — Weathered Skin & Gold Trim", "labelZh": "03 前左 3/4 — 風化皮膚與金飾鑲邊", "src": "assets/works/warrior-m54/web/beauty_03_front_l34.jpg" },
-        { "id": "b4", "label": "04 Right Side Profile — Cranial Horn & Collar", "labelZh": "04 右側輪廓 — 頭角與頸甲結構", "src": "assets/works/warrior-m54/web/beauty_04_right_profile.jpg" },
-        { "id": "b5", "label": "05 High 3/4 — Engraved Crown & Shoulder Plates", "labelZh": "05 高角度 3/4 — 浮雕頭冠與肩甲層次", "src": "assets/works/warrior-m54/web/beauty_05_high_crown.jpg" },
-        { "id": "b6", "label": "06 Top-Down — Intricate Helmet Ornamentation", "labelZh": "06 頂部俯視 — 繁複頭盔雕紋", "src": "assets/works/warrior-m54/web/beauty_06_top_ornate.jpg" },
-        { "id": "b7", "label": "07 Rear Elevation — Dorsal Crest & Back Plating", "labelZh": "07 背面立視 — 背脊骨刺與背部裝甲", "src": "assets/works/warrior-m54/web/beauty_07_rear_crest.jpg" }
+        { "id": "b4", "label": "04 High 3/4 — Engraved Crown & Shoulder Plates", "labelZh": "04 高角度 3/4 — 浮雕頭冠與肩甲層次", "src": "assets/works/warrior-m54/web/beauty_05_high_crown.jpg" },
+        { "id": "b5", "label": "05 Top-Down — Intricate Helmet Ornamentation", "labelZh": "05 頂部俯視 — 繁複頭盔雕紋", "src": "assets/works/warrior-m54/web/beauty_06_top_ornate.jpg" },
+        { "id": "b6", "label": "06 Rear Elevation — Dorsal Crest & Back Plating", "labelZh": "06 背面立視 — 背脊骨刺與背部裝甲", "src": "assets/works/warrior-m54/web/beauty_07_rear_crest.jpg" }
       ],
       "substanceViewport": [
         { "id": "sp1", "label": "Substance 3D Painter — Front PBR Layer Stack & Lighting", "labelZh": "Substance 3D Painter — 正面 PBR 圖層與燈光視口", "src": "assets/works/warrior-m54/web/sp_01_front_viewport.jpg" },
@@ -1348,8 +1347,8 @@
       "tier": "standard",
       "category": "characters",
       "track": "studio",
-      "cover": "assets/works/kiz-studios-might-mayhem/web/char_01_giant_troll.jpg",
-      "heroImage": "assets/works/kiz-studios-might-mayhem/web/prop_01_biplane_front.jpg",
+      "cover": "assets/works/kiz-studios-might-mayhem/web/char_09_wizard_bot.jpg",
+      "heroImage": "assets/works/kiz-studios-might-mayhem/web/char_09_wizard_bot.jpg",
       "title": {
         "en": "Kiz Studios — Might & Mayhem",
         "zh": "Kiz Studios《Might & Mayhem》上線專案"
@@ -1702,59 +1701,6 @@
       ]
     },
     {
-      "id": "jungle-stylized",
-      "code": "26",
-      "status": "ready",
-      "featured": false,
-      "spotlight": null,
-      "tier": "archive",
-      "category": "environments",
-      "track": "studio",
-      "cover": "assets/works/jungle-stylized/web/ue_01_hero_godrays.jpg",
-      "title": {
-        "en": "Jungle — Stylized",
-        "zh": "風格化熱帶叢林場景"
-      },
-      "subtitle": {
-        "en": "Unreal Engine Stylized Biome · Volumetric God Rays · Custom Vehicle Texturing",
-        "zh": "Unreal Engine 風格化熱帶叢林 · 體積光束氛圍 · 專屬載具貼圖繪製"
-      },
-      "categoryLabel": {
-        "en": "01 Environments · Stylized Tropical Biome",
-        "zh": "01 環境場景 · 風格化熱帶叢林"
-      },
-      "summary": {
-        "en": "Stylized tropical jungle environment assembled and lit in Unreal Engine. Responsible for texturing the 6×6 stylized jungle vehicle in Substance 3D Painter and importing, dressing, and lighting all foliage, muddy trails, and volumetric sunbeam shafts inside Unreal Engine.",
-        "zh": "在 Unreal Engine 中建置與佈光的風格化熱帶叢林場景。負責以 Substance 3D Painter 繪製六輪風格化越野車貼圖，並整合所有熱帶植栽、泥濘林道與穿透樹冠的體積光束（God Rays），營造濃郁的冒險氛圍。"
-      },
-      "tools": ["Unreal Engine", "Substance 3D Painter", "Volumetric Lighting", "Stylized Biome"],
-      "badges": [
-        { "en": "Unreal Engine", "zh": "Unreal Engine" },
-        { "en": "Vehicle Texturing", "zh": "載具貼圖繪製" },
-        { "en": "12 Stills", "zh": "12 張氛圍大片" }
-      ],
-      "metadata": [
-        { "label": { "en": "Engine", "zh": "即時引擎" }, "value": { "en": "Unreal Engine", "zh": "Unreal Engine" } },
-        { "label": { "en": "Texturing", "zh": "載具貼圖" }, "value": { "en": "Substance 3D Painter (Vehicle)", "zh": "Substance 3D Painter（越野車）" } },
-        { "label": { "en": "Lighting Mood", "zh": "光影氛圍" }, "value": { "en": "Volumetric Canopy God Rays", "zh": "樹冠體積光束與薄霧" } },
-        { "label": { "en": "Deliverables", "zh": "展示內容" }, "value": { "en": "12 Stylized Jungle Stills", "zh": "12 張叢林實景算圖" } }
-      ],
-      "unrealRenders": [
-        { "id": "jg1", "label": "Volumetric God Rays — Stylized Jungle Truck Hero", "labelZh": "樹冠體積光束 — 風格化叢林越野車主視覺", "src": "assets/works/jungle-stylized/web/ue_01_hero_godrays.jpg" },
-        { "id": "jg2", "label": "Rear-Left 3/4 — Custom Textured 6×6 Jungle Truck", "labelZh": "後左 3/4 — 專屬貼圖六輪越野車", "src": "assets/works/jungle-stylized/web/ue_02_truck_rear_l34.jpg" },
-        { "id": "jg3", "label": "Low-Angle Rear — Tail Lights & Muddy Trail", "labelZh": "車尾低角度 — 尾燈與泥濘林道", "src": "assets/works/jungle-stylized/web/ue_03_truck_tail_low.jpg" },
-        { "id": "jg4", "label": "Wide Jungle Clearing — Vehicle on Forest Path", "labelZh": "廣角林間空地 — 穿梭林道的越野車", "src": "assets/works/jungle-stylized/web/ue_04_clearing_wide.jpg" },
-        { "id": "jg5", "label": "Canopy Sunbeams — Tropical Foliage Density", "labelZh": "樹冠光束 — 高密度熱帶植栽", "src": "assets/works/jungle-stylized/web/ue_05_canopy_sunbeams.jpg" },
-        { "id": "jg6", "label": "Dense Undergrowth — Palm Fronds & Shadows", "labelZh": "茂密林下植被 — 棕櫚葉與光影", "src": "assets/works/jungle-stylized/web/ue_06_palm_undergrowth.jpg" },
-        { "id": "jg7", "label": "Sunlit Meadow — Winding Dirt Track", "labelZh": "日光林間草地 — 蜿蜒泥土車轍", "src": "assets/works/jungle-stylized/web/ue_07_sunlit_meadow.jpg" },
-        { "id": "jg8", "label": "Trail Bend — Layered Midground Vegetation", "labelZh": "林道彎角 — 多層次中景植被", "src": "assets/works/jungle-stylized/web/ue_08_trail_bend.jpg" },
-        { "id": "jg9", "label": "Forest Floor — Bamboo & Mossy Rocks", "labelZh": "林地地表 — 竹林與苔蘚巨石", "src": "assets/works/jungle-stylized/web/ue_09_bamboo_rocks.jpg" },
-        { "id": "jg10", "label": "Rain-Slicked Mud Track — Atmospheric Haze", "labelZh": "雨後濕滑泥道 — 叢林薄霧氛圍", "src": "assets/works/jungle-stylized/web/ue_10_wet_mud_track.jpg" },
-        { "id": "jg11", "label": "Golden Hour Glade — Grass & Volumetric Mist", "labelZh": "黃金時刻林地 — 草叢與體積霧氣", "src": "assets/works/jungle-stylized/web/ue_11_golden_glade.jpg" },
-        { "id": "jg12", "label": "Open Clearing — Sunlight Diffusion Study", "labelZh": "開闊空地 — 日光漫射光影研究", "src": "assets/works/jungle-stylized/web/ue_12_open_clearing.jpg" }
-      ]
-    },
-    {
       "id": "tire-tread-generator",
       "code": "27",
       "status": "ready",
@@ -2038,5 +1984,60 @@
   ],
   "migrationQueue": [
     { "id": "sci-fi-military-box", "category": "hard-surface", "track": "studio", "tier": "standard", "title": { "en": "Sci-Fi Military Box", "zh": "科幻軍用裝備箱" }, "tools": ["Substance 3D Painter", "Unreal Engine"], "note": { "en": "On hold · Hard-surface game prop lookdev", "zh": "暫緩建置 · 科幻硬表面軍用道具" } }
+  ],
+  "archivedWorks": [
+    {
+      "id": "jungle-stylized",
+      "code": "26",
+      "status": "archived",
+      "featured": false,
+      "spotlight": null,
+      "tier": "archive",
+      "category": "environments",
+      "track": "studio",
+      "cover": "assets/works/jungle-stylized/web/ue_01_hero_godrays.jpg",
+      "title": {
+        "en": "Jungle — Stylized",
+        "zh": "風格化熱帶叢林場景"
+      },
+      "subtitle": {
+        "en": "Unreal Engine Stylized Biome · Volumetric God Rays · Custom Vehicle Texturing",
+        "zh": "Unreal Engine 風格化熱帶叢林 · 體積光束氛圍 · 專屬載具貼圖繪製"
+      },
+      "categoryLabel": {
+        "en": "01 Environments · Stylized Tropical Biome",
+        "zh": "01 環境場景 · 風格化熱帶叢林"
+      },
+      "summary": {
+        "en": "Stylized tropical jungle environment assembled and lit in Unreal Engine. Responsible for texturing the 6×6 stylized jungle vehicle in Substance 3D Painter and importing, dressing, and lighting all foliage, muddy trails, and volumetric sunbeam shafts inside Unreal Engine.",
+        "zh": "在 Unreal Engine 中建置與佈光的風格化熱帶叢林場景。負責以 Substance 3D Painter 繪製六輪風格化越野車貼圖，並整合所有熱帶植栽、泥濘林道與穿透樹冠的體積光束（God Rays），營造濃郁的冒險氛圍。"
+      },
+      "tools": ["Unreal Engine", "Substance 3D Painter", "Volumetric Lighting", "Stylized Biome"],
+      "badges": [
+        { "en": "Unreal Engine", "zh": "Unreal Engine" },
+        { "en": "Vehicle Texturing", "zh": "載具貼圖繪製" },
+        { "en": "12 Stills", "zh": "12 張氛圍大片" }
+      ],
+      "metadata": [
+        { "label": { "en": "Engine", "zh": "即時引擎" }, "value": { "en": "Unreal Engine", "zh": "Unreal Engine" } },
+        { "label": { "en": "Texturing", "zh": "載具貼圖" }, "value": { "en": "Substance 3D Painter (Vehicle)", "zh": "Substance 3D Painter（越野車）" } },
+        { "label": { "en": "Lighting Mood", "zh": "光影氛圍" }, "value": { "en": "Volumetric Canopy God Rays", "zh": "樹冠體積光束與薄霧" } },
+        { "label": { "en": "Deliverables", "zh": "展示內容" }, "value": { "en": "12 Stylized Jungle Stills", "zh": "12 張叢林實景算圖" } }
+      ],
+      "unrealRenders": [
+        { "id": "jg1", "label": "Volumetric God Rays — Stylized Jungle Truck Hero", "labelZh": "樹冠體積光束 — 風格化叢林越野車主視覺", "src": "assets/works/jungle-stylized/web/ue_01_hero_godrays.jpg" },
+        { "id": "jg2", "label": "Rear-Left 3/4 — Custom Textured 6×6 Jungle Truck", "labelZh": "後左 3/4 — 專屬貼圖六輪越野車", "src": "assets/works/jungle-stylized/web/ue_02_truck_rear_l34.jpg" },
+        { "id": "jg3", "label": "Low-Angle Rear — Tail Lights & Muddy Trail", "labelZh": "車尾低角度 — 尾燈與泥濘林道", "src": "assets/works/jungle-stylized/web/ue_03_truck_tail_low.jpg" },
+        { "id": "jg4", "label": "Wide Jungle Clearing — Vehicle on Forest Path", "labelZh": "廣角林間空地 — 穿梭林道的越野車", "src": "assets/works/jungle-stylized/web/ue_04_clearing_wide.jpg" },
+        { "id": "jg5", "label": "Canopy Sunbeams — Tropical Foliage Density", "labelZh": "樹冠光束 — 高密度熱帶植栽", "src": "assets/works/jungle-stylized/web/ue_05_canopy_sunbeams.jpg" },
+        { "id": "jg6", "label": "Dense Undergrowth — Palm Fronds & Shadows", "labelZh": "茂密林下植被 — 棕櫚葉與光影", "src": "assets/works/jungle-stylized/web/ue_06_palm_undergrowth.jpg" },
+        { "id": "jg7", "label": "Sunlit Meadow — Winding Dirt Track", "labelZh": "日光林間草地 — 蜿蜒泥土車轍", "src": "assets/works/jungle-stylized/web/ue_07_sunlit_meadow.jpg" },
+        { "id": "jg8", "label": "Trail Bend — Layered Midground Vegetation", "labelZh": "林道彎角 — 多層次中景植被", "src": "assets/works/jungle-stylized/web/ue_08_trail_bend.jpg" },
+        { "id": "jg9", "label": "Forest Floor — Bamboo & Mossy Rocks", "labelZh": "林地地表 — 竹林與苔蘚巨石", "src": "assets/works/jungle-stylized/web/ue_09_bamboo_rocks.jpg" },
+        { "id": "jg10", "label": "Rain-Slicked Mud Track — Atmospheric Haze", "labelZh": "雨後濕滑泥道 — 叢林薄霧氛圍", "src": "assets/works/jungle-stylized/web/ue_10_wet_mud_track.jpg" },
+        { "id": "jg11", "label": "Golden Hour Glade — Grass & Volumetric Mist", "labelZh": "黃金時刻林地 — 草叢與體積霧氣", "src": "assets/works/jungle-stylized/web/ue_11_golden_glade.jpg" },
+        { "id": "jg12", "label": "Open Clearing — Sunlight Diffusion Study", "labelZh": "開闊空地 — 日光漫射光影研究", "src": "assets/works/jungle-stylized/web/ue_12_open_clearing.jpg" }
+      ]
+    }
   ]
 }

@@ -215,7 +215,6 @@
       const count = works.filter((w) => w.category === c.id).length;
       return `
         <a href="#cat-${esc(c.id)}" class="cat-tab">
-          <span class="cat-tab-code">${esc(c.code)}</span>
           <span>${esc(t(c.short))}</span>
           <span class="cat-tab-count">${count}</span>
         </a>
@@ -235,11 +234,9 @@
     mount.innerHTML = cats.map((cat) => {
       const items = works.filter((w) => w.category === cat.id);
       const isDense = items.length >= 6;
-      const countLabel = zh ? `${String(items.length).padStart(2, "0")} 件作品` : `${String(items.length).padStart(2, "0")} WORKS`;
 
-      const stripsHtml = items.map((w, idx) => {
+      const stripsHtml = items.map((w) => {
         const isReady = w.status === "ready";
-        const stripNum = String(idx + 1).padStart(2, "0");
         const toolsLine = (w.tools || []).slice(0, 3).join(" · ");
 
         if (isReady) {
@@ -247,9 +244,7 @@
             <div class="cat-strip" data-work-href="work.html?id=${encodeURIComponent(w.id)}" role="button" tabindex="0">
               <img src="${esc(w.cover)}" alt="${esc(t(w.title))}" class="pillar-img" loading="lazy" />
               <div class="pillar-scrim"></div>
-              <div class="strip-index mono">${stripNum}</div>
               <div class="strip-content">
-                <div class="strip-eyebrow mono">${stripNum} · ${esc(t(cat.short))}</div>
                 <h3 class="strip-title">${esc(t(w.title))}</h3>
                 ${toolsLine ? `<p class="strip-sub">${esc(toolsLine)}</p>` : ""}
                 <div class="strip-actions">
@@ -266,7 +261,6 @@
         return `
           <div class="cat-strip cat-strip--soon">
             <div class="strip-blueprint-bg" aria-hidden="true"></div>
-            <div class="strip-index strip-index--soon mono">${stripNum}</div>
             <div class="strip-content">
               <div class="strip-eyebrow mono">${esc(ui("status_soon"))}</div>
               <h3 class="strip-title">${esc(t(w.title))}</h3>
@@ -279,11 +273,7 @@
       return `
         <section id="cat-${esc(cat.id)}" class="cat-row-section scroll-anchor">
           <div class="cat-row-head">
-            <div class="cat-row-title-group">
-              <span class="mono cat-row-code">${esc(cat.code)}</span>
-              <h2 class="cat-row-title">${esc(t(cat.label))}</h2>
-            </div>
-            <span class="mono cat-row-count">${countLabel}</span>
+            <h2 class="cat-row-title">${esc(t(cat.label))}</h2>
           </div>
           <div class="cat-strips ${isDense ? "cat-strips--dense" : ""}" data-strip-row="${esc(cat.id)}">
             ${stripsHtml}
