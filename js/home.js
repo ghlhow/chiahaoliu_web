@@ -117,7 +117,6 @@
           <div class="reveal-switcher" role="tablist" aria-label="Interactive Breakdown Selector">
             ${LOUPE_SLIDES.map((s, i) => `
               <button type="button" role="tab" aria-selected="${i === loupeIdx}" data-loupe-idx="${i}" class="reveal-pill ${i === loupeIdx ? "is-active" : ""}">
-                <span class="mono" style="opacity:0.65;">${s.code}</span>
                 <span>${esc(t(s.short))}</span>
               </button>
             `).join("")}
