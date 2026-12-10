@@ -11,11 +11,31 @@
   let loupeIdx = 0;
   let loupeRafId = null;
 
-  /* ---------- Top Interactive 3D X-Ray Loupe Slides (5 Pixel-Aligned Pairs) ---------- */
+  /* ---------- Top Interactive 3D X-Ray Loupe Slides (7 Pixel-Aligned Pairs) ---------- */
   const LOUPE_SLIDES = [
     {
-      id: "espresso-machine",
+      id: "herculaneum-3d-reconstruction",
       code: "01",
+      short: { en: "Herculaneum AR", zh: "赫庫蘭尼姆 AR" },
+      title: { en: "Herculaneum · House of the Stags (~79 AD)", zh: "赫庫蘭尼姆 · 牡鹿之家（約西元 79 年）" },
+      leftLabel: { en: "3D Reconstruction (Unity)", zh: "3D 即時重建（Unity）" },
+      rightLabel: { en: "Ruins / Archaeological Scan", zh: "考古遺址掃描" },
+      left: "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_3d.jpg",
+      right: "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_ruins.jpg"
+    },
+    {
+      id: "pompeii-3d-reconstruction",
+      code: "02",
+      short: { en: "Pompeii Theatre", zh: "龐貝大劇院" },
+      title: { en: "Pompeii · Large Theatre (Teatro Grande)", zh: "龐貝 · 大劇院（Teatro Grande）" },
+      leftLabel: { en: "3D Reconstruction (Unity)", zh: "3D 即時重建（Unity）" },
+      rightLabel: { en: "Ruins / Archaeological Scan", zh: "考古遺址掃描" },
+      left: "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
+      right: "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_ruins.jpg"
+    },
+    {
+      id: "espresso-machine",
+      code: "03",
       short: { en: "Espresso Machine", zh: "咖啡機配色" },
       title: { en: "Ascaso Espresso Machine · Multi-SKU", zh: "Ascaso 義式濃縮咖啡機 · 多配色" },
       leftLabel: { en: "Matte Charcoal", zh: "霧面炭黑 SKU" },
@@ -25,7 +45,7 @@
     },
     {
       id: "my-ideal-gym",
-      code: "02",
+      code: "04",
       short: { en: "My Ideal Gym", zh: "現代健身房" },
       title: { en: "My Ideal Gym Visualization", zh: "現代健身房空間視覺" },
       leftLabel: { en: "Final Render", zh: "最終實景算圖" },
@@ -35,7 +55,7 @@
     },
     {
       id: "cosmetic-bottle-viz",
-      code: "03",
+      code: "05",
       short: { en: "Cosmetic Bottle", zh: "美妝精華瓶" },
       title: { en: "Cosmetic Bottle 3D Visualization", zh: "精品美妝精華瓶商業 3D" },
       leftLabel: { en: "Glass & Gold Lookdev", zh: "玻璃金屬精渲" },
@@ -45,7 +65,7 @@
     },
     {
       id: "architecture-project-a10",
-      code: "04",
+      code: "06",
       short: { en: "Project A10", zh: "建築 A10" },
       title: { en: "Architecture Visualization — Project A10", zh: "現代建築視覺 — Project A10" },
       leftLabel: { en: "Final Render", zh: "最終實景算圖" },
@@ -55,7 +75,7 @@
     },
     {
       id: "toaster-3d-visualization",
-      code: "05",
+      code: "07",
       short: { en: "Toaster CGI", zh: "烤麵包機" },
       title: { en: "Toaster 3D Visualization", zh: "烤麵包機商業 3D 視覺" },
       leftLabel: { en: "Anodized Lookdev", zh: "陽極金屬算圖" },
