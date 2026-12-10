@@ -23,6 +23,22 @@
     const zh = getLang() === "zh";
     const chapters = [];
 
+    // Multi-Location Historical 3D Reconstruction (Rome / Herculaneum / Pompeii)
+    if (Array.isArray(work.locations) && work.locations.length > 0) {
+      work.locations.forEach((loc) => {
+        chapters.push({
+          id: loc.id,
+          nav: `${loc.code} ${t(loc.title).replace(/\s*\(.*?\)\s*/g, "").trim()}`,
+          kicker: `${loc.code} / ${t(loc.era)}`,
+          title: t(loc.title),
+          sub: t(loc.summary),
+          type: "location",
+          location: loc
+        });
+      });
+      return chapters;
+    }
+
     // Respect the approved showcase narrative order for each project!
     if (work.id === "m370-tank") {
       chapters.push({
@@ -1266,6 +1282,61 @@
           </div>`;
       } else if (ch.type === "compare") {
         inner = `<div id="mount-compare-${ch.id}"></div>`;
+      } else if (ch.type === "location" && ch.location) {
+        const loc = ch.location;
+        const respList = (loc.responsibilities && (loc.responsibilities[getLang()] || loc.responsibilities.en)) || [];
+        const creditsRaw = t(loc.creditsNote || "");
+        const creditsHtmlLoc = esc(creditsRaw).replace(
+          /https:\/\/histoury\.com\/?/g,
+          '<a href="https://histoury.com/" target="_blank" rel="noopener noreferrer" style="color:var(--site-accent);text-decoration:underline;text-underline-offset:3px;">histoury.com</a>'
+        );
+        const regLoc = registerGallery(loc.gallery || []);
+        inner = `
+          ${loc.era ? `<div class="mono" style="font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--site-accent);margin-top:-10px;margin-bottom:10px;text-align:center;">${esc(t(loc.era))}</div>` : ""}
+          ${loc.summary ? `<p style="max-width:78ch;color:var(--site-ink-dim);line-height:1.7;margin:0 auto 24px;text-align:center;">${esc(t(loc.summary))}</p>` : ""}
+          ${loc.compare ? `<div id="mount-compare-${ch.id}" style="margin-bottom:26px;"></div>` : ""}
+          <div class="media-grid-2" style="margin-bottom:28px;">
+            <div style="border:1px solid var(--site-line);background:var(--site-surface);padding:18px 20px;border-radius:4px;">
+              <div class="mono" style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--site-accent);margin-bottom:10px;">
+                ${zh ? "個人負責項目 · My Responsibilities" : "My Responsibilities"}
+              </div>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--site-ink);font-size:0.9rem;line-height:1.6;">
+                ${respList.map((item) => `<li>${esc(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div style="border:1px solid var(--site-line);background:var(--site-surface);padding:18px 20px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <div class="mono" style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--site-accent);margin-bottom:10px;">
+                  ${zh ? "實機直出與團隊素材說明 · Authenticity & Attribution" : "Raw Capture & Team Attribution"}
+                </div>
+                <p style="margin:0;color:var(--site-ink-dim);font-size:0.88rem;line-height:1.68;">${creditsHtmlLoc}</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--site-line);padding-top:10px;">
+                <span class="mono" style="font-size:0.72rem;color:var(--site-ink-dim);">
+                  ${zh ? "拖曳上方滑塊比對「遺址掃描 ↔ 3D 重建」" : "Drag the slider above to compare Ruins vs. 3D Reconstruction"}
+                </span>
+                ${(WORK.links && (WORK.links.appStore || WORK.links.googlePlay || WORK.links.studio)) ? `
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  ${WORK.links.appStore ? `<a href="${esc(WORK.links.appStore)}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem;color:var(--site-accent);text-decoration:underline;text-underline-offset:3px;">${zh ? "App Store ↗" : "App Store ↗"}</a>` : ""}
+                  ${WORK.links.googlePlay ? `<a href="${esc(WORK.links.googlePlay)}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem;color:var(--site-accent);text-decoration:underline;text-underline-offset:3px;">${zh ? "Google Play ↗" : "Google Play ↗"}</a>` : ""}
+                  ${WORK.links.studio ? `<a href="${esc(WORK.links.studio)}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem;color:var(--site-accent);text-decoration:underline;text-underline-offset:3px;">Histoury Inc. ↗</a>` : ""}
+                </div>` : ""}
+              </div>
+            </div>
+          </div>
+          ${regLoc.length ? `
+          <div class="media-grid-3">
+            ${regLoc.map((img) => `
+              <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
+                <div class="thumb-frame">
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                </div>
+                <figcaption class="thumb-cap">
+                  <span>${esc(img.displayLabel)}</span>
+                  <span class="mono" style="opacity:0.55;font-size:0.7rem;">⤢</span>
+                </figcaption>
+              </figure>`).join("")}
+          </div>` : ""}`;
       } else if (ch.type === "sku") {
         inner = `<div id="mount-sku-${ch.id}"></div>`;
       }
@@ -1341,6 +1412,16 @@
             leftLabel: t(ch.compare.leftLabel),
             rightLabel: t(ch.compare.rightLabel),
             pairs: ch.compare.pairs
+          });
+        }
+      }
+      if (ch.type === "location" && ch.location && ch.location.compare) {
+        const el = document.getElementById(`mount-compare-${ch.id}`);
+        if (el) {
+          renderDragSlider(el, {
+            leftLabel: t(ch.location.compare.leftLabel),
+            rightLabel: t(ch.location.compare.rightLabel),
+            pairs: ch.location.compare.pairs
           });
         }
       }

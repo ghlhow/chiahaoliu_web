@@ -113,66 +113,276 @@ window.PORTFOLIO_DATA = {
     {
       "id": "herculaneum-3d-reconstruction",
       "code": "02",
-      "status": "coming-soon",
+      "status": "ready",
       "featured": true,
       "spotlight": null,
       "tier": "flagship",
       "category": "environments",
       "track": "studio",
+      "cover": "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_3d.jpg",
+      "heroImage": "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_3d.jpg",
       "title": {
         "en": "Herculaneum — 3D Historical Reconstruction",
         "zh": "赫庫蘭尼姆（Herculaneum）— 3D 歷史重建"
       },
       "subtitle": {
-        "en": "Multiple Archaeological Locations · Modular Roman Architecture · Real-Time AR",
-        "zh": "多處考古遺址場景 · 模組化古羅馬建築 · 即時引擎 AR 重建"
+        "en": "Portyl App · Histoury Inc. · Multi-Location Ancient Herculaneum · Unity Mobile XR / AR",
+        "zh": "Portyl App · Histoury Inc. · 赫庫蘭尼姆古城多地標 3D 重建 · Unity 行動端即時 XR / AR"
       },
       "categoryLabel": {
         "en": "01 Environments · Historical 3D Reconstruction",
         "zh": "01 環境場景 · 歷史 3D 重建"
       },
       "summary": {
-        "en": "Historical 3D reconstruction spanning 2–3 distinct locations within ancient Herculaneum, balancing archaeological accuracy with mobile real-time performance. Dedicated multi-location breakdowns and interactive comparison sliders coming soon.",
-        "zh": "收錄 2–3 個赫庫蘭尼姆古城核心考古場景（Locations）之歷史 3D 重建，兼顧歷史考據精度與行動端即時效能。完整場景拆解與互動滑塊對比籌備中。"
+        "en": "Real-time mobile XR / AR historical 3D reconstructions of archaeological sites in ancient Herculaneum (~79 AD) for the Portyl app by Histoury Inc. Built in Unity with strict mobile performance and baked-lighting budgets, matching architectural proportions directly against on-site archaeological scans. All 3D reconstruction captures are raw in-app Unity outputs with no AI or external post-processing.",
+        "zh": "為 Histoury Inc. 旗下 Portyl App 製作的古赫庫蘭尼姆（約西元 79 年）多地標行動端即時 XR / AR 歷史 3D 重建系列。於 Unity 引擎中依據嚴格的行動端效能與燈光烘焙預算打造，建築結構與考古掃描實景精準對齊。所有 3D 重建畫面皆為 App 實機直出，無任何 AI 或外部後製修飾。"
       },
-      "tools": ["Unity", "Autodesk Maya", "ZBrush", "Substance 3D Painter", "Real-Time AR"],
+      "tools": ["Unity", "Autodesk Maya", "ZBrush", "Substance 3D Painter", "Mobile XR / AR"],
       "badges": [
-        { "en": "2–3 Locations · Coming Soon", "zh": "2–3 處場景 · 籌備中" },
-        { "en": "Historical Environment", "zh": "歷史場景重建" }
+        { "en": "Portyl · Histoury Inc.", "zh": "Portyl · Histoury Inc." },
+        { "en": "Ruins ↔ 3D Sliders", "zh": "遺址 ↔ 3D 互動對比" }
       ],
-      "cover": ""
+      "links": {
+        "studio": "https://histoury.com/",
+        "appStore": "https://apps.apple.com/us/app/portyl/id6743223138",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.histoury.histoury&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dhistoury.com"
+      },
+      "metadata": [
+        {
+          "label": { "en": "Product / Studio", "zh": "產品與團隊" },
+          "value": { "en": "Portyl App · Histoury Inc.", "zh": "Portyl App · Histoury Inc." }
+        },
+        {
+          "label": { "en": "Platform & Capture", "zh": "平台與畫面來源" },
+          "value": { "en": "Mobile XR / AR · Raw In-App", "zh": "行動端 XR / AR · 實機直出" }
+        },
+        {
+          "label": { "en": "Engine & Lighting", "zh": "引擎與燈光管線" },
+          "value": { "en": "Unity · Baked Lightmaps", "zh": "Unity · 烘焙燈光貼圖" }
+        },
+        {
+          "label": { "en": "My Role", "zh": "個人負責項目" },
+          "value": { "en": "Architecture, Frescoes, Statues, Lighting & Dressing", "zh": "建築對齊、壁畫地磚、雕像、燈光與場景擺設" }
+        }
+      ],
+      "locations": [
+        {
+          "id": "house-of-the-stags",
+          "code": "01",
+          "title": {
+            "en": "House of the Stags (Casa dei Cervi)",
+            "zh": "牡鹿之家（House of the Stags / Casa dei Cervi）"
+          },
+          "era": {
+            "en": "~79 AD · Ancient Herculaneum",
+            "zh": "約西元 79 年 · 古赫庫蘭尼姆"
+          },
+          "summary": {
+            "en": "One of the grandest seaside villas in ancient Herculaneum, named after the marble sculptures of stags attacked by hounds in its central garden. Built for real-time mobile AR inside Unity so visitors can align and experience the restored Roman villa directly over the excavated ruins.",
+            "zh": "古赫庫蘭尼姆最具代表性的海濱貴族別墅之一，因中庭花園內「獵犬撲鹿」大理石雕像而得名。於 Unity 行動端即時 AR 環境中精準重建，讓訪客能將古羅馬豪宅的原始樣貌直接疊合於考古遺址之上。"
+          },
+          "responsibilities": {
+            "en": [
+              "Modeled architectural structures and matched proportions directly against the on-site archaeological scan scene.",
+              "Authored Roman wall frescoes (Pompeian Fourth Style) and opus sectile / mosaic floor materials.",
+              "Sculpted and textured the four signature marble garden statues.",
+              "Configured Unity lighting, lightmap baking, and full environment set dressing.",
+              "Placed NPC characters throughout the villa and configured their Unity navigation / walking paths."
+            ],
+            "zh": [
+              "建立建築主體結構，並將各空間比例與現場考古掃描場景精準對齊。",
+              "製作古羅馬牆面壁畫（龐貝第四風格）與大理石拼花 / 馬賽克地板材質。",
+              "獨立製作花園中庭的四座代表性大理石雕像。",
+              "負責 Unity 場景燈光設定、燈光貼圖烘焙（Lightmap Baking）與整體環境資產擺設（Set Dressing）。",
+              "於 Unity 場景中配置人物角色站位並設定其行走路徑（Pathing）。"
+            ]
+          },
+          "creditsNote": {
+            "en": "Raw In-App Captures: All 3D reconstruction images are captured directly from the Portyl app (Unity) with no AI or external post-processing. Team & Studio Attribution: On-site archaeological 3D scans were provided by Histoury Inc. (https://histoury.com/). Human character models were created by teammates; ChiaHao handled in-scene placement and walking path setup.",
+            "zh": "實機直出聲明：所有 3D 重建畫面皆為 Portyl App（Unity）內直接擷取，未經任何 AI 或外部後製修飾。團隊與素材說明：現場考古實景 3D 掃描（3D Scan）由 Histoury Inc.（https://histoury.com/）提供；畫面中之人物角色模型由團隊成員製作，本人負責將角色配置入場景並設定行走路徑。"
+          },
+          "compare": {
+            "leftLabel": { "en": "Ruins / Scan", "zh": "遺址掃描" },
+            "rightLabel": { "en": "3D Reconstruction", "zh": "3D 即時重建" },
+            "pairs": [
+              {
+                "label": { "en": "01 Garden Courtyard & Pedimented Portal", "zh": "01 花園中庭與山牆門廊" },
+                "left": "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_ruins.jpg",
+                "right": "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_3d.jpg"
+              },
+              {
+                "label": { "en": "02 Two-Story Hall & Wooden Balcony", "zh": "02 雙層木造迴廊與大廳" },
+                "left": "assets/works/herculaneum-3d-reconstruction/web/stags_01_atrium_ruins.jpg",
+                "right": "assets/works/herculaneum-3d-reconstruction/web/stags_01_atrium_3d.jpg"
+              },
+              {
+                "label": { "en": "03 Black & Red Frescoed Oecus", "zh": "03 黑紅壁畫宴會廳（Oecus）" },
+                "left": "assets/works/herculaneum-3d-reconstruction/web/stags_03_oecus_ruins.jpg",
+                "right": "assets/works/herculaneum-3d-reconstruction/web/stags_03_oecus_3d.jpg"
+              },
+              {
+                "label": { "en": "04 Summer Triclinium — Toward Sea Terrace", "zh": "04 夏季餐廳 — 望向海景露台" },
+                "left": "assets/works/herculaneum-3d-reconstruction/web/stags_04_triclinium_sea_ruins.jpg",
+                "right": "assets/works/herculaneum-3d-reconstruction/web/stags_04_triclinium_sea_3d.jpg"
+              },
+              {
+                "label": { "en": "05 Summer Triclinium — Looking Back to Garden", "zh": "05 夏季餐廳 — 回望花園中庭" },
+                "left": "assets/works/herculaneum-3d-reconstruction/web/stags_05_triclinium_garden_ruins.jpg",
+                "right": "assets/works/herculaneum-3d-reconstruction/web/stags_05_triclinium_garden_3d.jpg"
+              }
+            ]
+          },
+          "gallery": [
+            {
+              "src": "assets/works/herculaneum-3d-reconstruction/web/stags_02_garden_3d.jpg",
+              "label": { "en": "Garden Courtyard & Four Marble Statues (Raw Unity Capture)", "zh": "花園中庭與四座大理石雕像（Unity 實機直出）" }
+            },
+            {
+              "src": "assets/works/herculaneum-3d-reconstruction/web/stags_01_atrium_3d.jpg",
+              "label": { "en": "Two-Story Wooden Balcony & Mosaic Hall", "zh": "雙層木造迴廊與馬賽克大廳" }
+            },
+            {
+              "src": "assets/works/herculaneum-3d-reconstruction/web/stags_03_oecus_3d.jpg",
+              "label": { "en": "Black & Red Frescoed Oecus — Opus Sectile Floor", "zh": "黑紅壁畫宴會廳 — 大理石拼花地板" }
+            },
+            {
+              "src": "assets/works/herculaneum-3d-reconstruction/web/stags_04_triclinium_sea_3d.jpg",
+              "label": { "en": "Summer Triclinium Looking Toward the Sea Terrace", "zh": "夏季餐廳望向海景露台" }
+            },
+            {
+              "src": "assets/works/herculaneum-3d-reconstruction/web/stags_05_triclinium_garden_3d.jpg",
+              "label": { "en": "Summer Triclinium Looking Back to Garden Portal", "zh": "夏季餐廳回望花園山牆入口" }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pompeii-3d-reconstruction",
       "code": "03",
-      "status": "coming-soon",
+      "status": "ready",
       "featured": true,
       "spotlight": null,
       "tier": "flagship",
       "category": "environments",
       "track": "studio",
+      "cover": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
+      "heroImage": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
       "title": {
         "en": "Pompeii — 3D Historical Reconstruction",
         "zh": "龐貝（Pompeii）— 3D 歷史重建"
       },
       "subtitle": {
-        "en": "Multi-Location Pompeii Landmarks · Real-Time Mobile AR & Lighting",
-        "zh": "多地標龐貝古城場景 · 即時引擎 AR 與燈光氛圍重建"
+        "en": "Portyl App · Histoury Inc. · Multi-Location Ancient Pompeii · Unity Mobile XR / AR",
+        "zh": "Portyl App · Histoury Inc. · 龐貝古城多地標 3D 重建 · Unity 行動端即時 XR / AR"
       },
       "categoryLabel": {
         "en": "01 Environments · Historical 3D Reconstruction",
         "zh": "01 環境場景 · 歷史 3D 重建"
       },
       "summary": {
-        "en": "Companion multi-location 3D reconstruction recreating architectural landmarks and streetscapes of ancient Pompeii for real-time interactive AR exploration. Location breakdowns, modular kits, and interactive views coming next.",
-        "zh": "涵蓋多個龐貝古城代表性建築地標與街區（Locations）之 3D 歷史重建專案，專為即時互動 AR 體驗打造。各場景資產與光影拆解即將上線。"
+        "en": "Real-time mobile XR / AR historical 3D reconstructions of iconic landmarks in ancient Pompeii (~79 AD) for the Portyl app by Histoury Inc. Built in Unity with strict mobile performance and baked-lighting budgets, matching architectural proportions directly against on-site archaeological scans. All 3D reconstruction captures are raw in-app Unity outputs with no AI or external post-processing.",
+        "zh": "為 Histoury Inc. 旗下 Portyl App 製作的龐貝古城（約西元 79 年）多地標行動端即時 XR / AR 歷史 3D 重建系列。於 Unity 引擎中依據嚴格的行動端效能與燈光烘焙預算打造，建築結構與考古掃描實景精準對齊。所有 3D 重建畫面皆為 App 實機直出，無任何 AI 或外部後製修飾。"
       },
-      "tools": ["Unity", "Autodesk Maya", "ZBrush", "Substance 3D Painter", "Real-Time AR"],
+      "tools": ["Unity", "Autodesk Maya", "ZBrush", "Substance 3D Painter", "Mobile XR / AR"],
       "badges": [
-        { "en": "Multi-Location · Coming Soon", "zh": "多地標場景 · 籌備中" },
-        { "en": "Historical Environment", "zh": "歷史場景重建" }
+        { "en": "Portyl · Histoury Inc.", "zh": "Portyl · Histoury Inc." },
+        { "en": "Ruins ↔ 3D Sliders", "zh": "遺址 ↔ 3D 互動對比" }
       ],
-      "cover": ""
+      "links": {
+        "studio": "https://histoury.com/",
+        "appStore": "https://apps.apple.com/us/app/portyl/id6743223138",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.histoury.histoury&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dhistoury.com"
+      },
+      "metadata": [
+        {
+          "label": { "en": "Product / Studio", "zh": "產品與團隊" },
+          "value": { "en": "Portyl App · Histoury Inc.", "zh": "Portyl App · Histoury Inc." }
+        },
+        {
+          "label": { "en": "Platform & Capture", "zh": "平台與畫面來源" },
+          "value": { "en": "Mobile XR / AR · Raw In-App", "zh": "行動端 XR / AR · 實機直出" }
+        },
+        {
+          "label": { "en": "Engine & Lighting", "zh": "引擎與燈光管線" },
+          "value": { "en": "Unity · Baked Lightmaps", "zh": "Unity · 烘焙燈光貼圖" }
+        },
+        {
+          "label": { "en": "My Role", "zh": "個人負責項目" },
+          "value": { "en": "Architecture, Materials, Lighting & Scene Assembly", "zh": "建築對齊、材質貼圖、燈光烘焙與場景擺設" }
+        }
+      ],
+      "locations": [
+        {
+          "id": "large-theatre",
+          "code": "01",
+          "title": {
+            "en": "Large Theatre of Pompeii (Teatro Grande)",
+            "zh": "龐貝大劇院（Large Theatre / Teatro Grande）"
+          },
+          "era": {
+            "en": "2nd Century BC – 79 AD · Ancient Pompeii",
+            "zh": "西元前 2 世紀 – 西元 79 年 · 古龐貝"
+          },
+          "summary": {
+            "en": "Originally built in the 2nd century BC and renovated in marble during the Augustan era, the Large Theatre (Teatro Grande) seated roughly 5,000 spectators. This real-time mobile AR reconstruction restores the tiered cavea, marble-paved orchestra, monumental two-story scaenae frons stage backdrop, and overhead velarium sun awning directly aligned to the excavated ruins.",
+            "zh": "始建於西元前 2 世紀、於奧古斯都時期全面翻修為大理石結構的龐貝大劇院（Teatro Grande），可容納約 5,000 名觀眾。此行動端即時 AR 重建精準對齊考古遺址，完整復原半圓形階梯觀眾席（Cavea）、大理石拼花樂池（Orchestra）、雙層列柱舞台背景牆（Scaenae Frons）以及頂部遮陽布幕（Velarium）。"
+          },
+          "responsibilities": {
+            "en": [
+              "Modeled architectural structures (cavea, orchestra, scaenae frons, and velarium) matched directly to the on-site archaeological 3D scan.",
+              "Authored marble, stone, timber, and decorative surface materials optimized for mobile real-time budgets.",
+              "Configured Unity lighting, lightmap baking, and full environment set dressing.",
+              "Placed seated spectators and NPCs throughout the theatre for live performance storytelling."
+            ],
+            "zh": [
+              "建立劇院主體建築結構（觀眾席 Cavea、樂池、舞台背景牆 Scaenae Frons 與遮陽布幕 Velarium），並與現場考古掃描精準對齊。",
+              "製作符合行動端即時效能預算的大理石、石材、木構與裝飾材質貼圖。",
+              "負責 Unity 場景燈光設定、燈光貼圖烘焙（Lightmap Baking）與整體環境資產擺設。",
+              "於觀眾席與場內配置角色與觀眾站位，呈現古羅馬劇院演出氛圍。"
+            ]
+          },
+          "creditsNote": {
+            "en": "Raw In-App Captures: All 3D reconstruction images are captured directly from the Portyl app (Unity) with no AI or external post-processing. Team & Studio Attribution: On-site archaeological 3D scans were provided by Histoury Inc. (https://histoury.com/). Human character models were created by teammates.",
+            "zh": "實機直出聲明：所有 3D 重建畫面皆為 Portyl App（Unity）內直接擷取，未經任何 AI 或外部後製修飾。團隊與素材說明：現場考古實景 3D 掃描（3D Scan）由 Histoury Inc.（https://histoury.com/）提供；畫面中之人物角色模型由團隊成員製作。"
+          },
+          "compare": {
+            "leftLabel": { "en": "Ruins / Scan", "zh": "遺址掃描" },
+            "rightLabel": { "en": "3D Reconstruction", "zh": "3D 即時重建" },
+            "pairs": [
+              {
+                "label": { "en": "01 Cavea, Orchestra & Velarium Overview", "zh": "01 半圓形觀眾席、樂池與遮陽布幕全景" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg"
+              },
+              {
+                "label": { "en": "02 East Stage & Monumental Scaenae Frons", "zh": "02 東側舞台與雙層大理石列柱背景牆" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_02_stage_east_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_02_stage_east_3d.jpg"
+              },
+              {
+                "label": { "en": "03 West Stage, Scaenae Frons & Parodos", "zh": "03 西側舞台背景牆與拱門通道（Parodos）" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_03_stage_west_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_03_stage_west_3d.jpg"
+              }
+            ]
+          },
+          "gallery": [
+            {
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
+              "label": { "en": "Cavea, Marble Orchestra & Velarium Awning (Raw Unity Capture)", "zh": "半圓形觀眾席、大理石樂池與遮陽布幕（Unity 實機直出）" }
+            },
+            {
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_02_stage_east_3d.jpg",
+              "label": { "en": "East Stage & Monumental Scaenae Frons", "zh": "東側舞台與雙層大理石列柱背景牆" }
+            },
+            {
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_03_stage_west_3d.jpg",
+              "label": { "en": "West Stage, Columned Facade & Parodos Entrance", "zh": "西側舞台列柱立面與拱門通道" }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "m370-tank",
