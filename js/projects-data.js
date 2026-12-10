@@ -330,13 +330,13 @@ window.PORTFOLIO_DATA = {
           },
           "responsibilities": {
             "en": [
-              "Modeled architectural structures (cavea, orchestra, scaenae frons, and velarium) matched directly to the on-site archaeological 3D scan.",
+              "Modeled architectural structures (cavea, orchestra, and scaenae frons) matched directly to the on-site archaeological 3D scan.",
               "Authored marble, stone, timber, and decorative surface materials optimized for mobile real-time budgets.",
               "Configured Unity lighting, lightmap baking, and full environment set dressing.",
               "Placed seated spectators and NPCs throughout the theatre for live performance storytelling."
             ],
             "zh": [
-              "建立劇院主體建築結構（觀眾席 Cavea、樂池、舞台背景牆 Scaenae Frons 與遮陽布幕 Velarium），並與現場考古掃描精準對齊。",
+              "建立劇院主體建築結構（觀眾席 Cavea、樂池與舞台背景牆 Scaenae Frons），並與現場考古掃描精準對齊。",
               "製作符合行動端即時效能預算的大理石、石材、木構與裝飾材質貼圖。",
               "負責 Unity 場景燈光設定、燈光貼圖烘焙（Lightmap Baking）與整體環境資產擺設。",
               "於觀眾席與場內配置角色與觀眾站位，呈現古羅馬劇院演出氛圍。"
