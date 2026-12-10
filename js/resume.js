@@ -216,14 +216,14 @@
       </div>
 
       <section style="margin-bottom:44px;">
-        <h2 class="sec-kicker" style="margin-bottom:12px;">01 / ${esc(ui("resume_summary_title"))}</h2>
+        <h2 class="sec-kicker" style="margin-bottom:12px;">${esc(ui("resume_summary_title"))}</h2>
         <div class="surface-card" style="padding:22px 24px;font-size:0.95rem;color:var(--site-ink-muted);line-height:1.75;">
           ${esc(t(RESUME.summary))}
         </div>
       </section>
 
       <section style="margin-bottom:44px;">
-        <h2 class="sec-kicker" style="margin-bottom:12px;">02 / ${esc(ui("resume_skills_title"))}</h2>
+        <h2 class="sec-kicker" style="margin-bottom:12px;">${esc(ui("resume_skills_title"))}</h2>
         <div class="resume-skills-grid">
           ${RESUME.skillGroups.map((g) => `
             <div class="cap-card" style="padding:22px 24px;">
@@ -237,7 +237,7 @@
       </section>
 
       <section style="margin-bottom:44px;">
-        <h2 class="sec-kicker" style="margin-bottom:12px;">03 / ${esc(ui("resume_exp_title"))}</h2>
+        <h2 class="sec-kicker" style="margin-bottom:12px;">${esc(ui("resume_exp_title"))}</h2>
         <div class="timeline-list">
           ${RESUME.experience.map((exp) => `
             <article class="timeline-item">
@@ -257,7 +257,7 @@
       </section>
 
       <section style="margin-bottom:44px;">
-        <h2 class="sec-kicker" style="margin-bottom:12px;">04 / ${esc(ui("resume_edu_title"))}</h2>
+        <h2 class="sec-kicker" style="margin-bottom:12px;">${esc(ui("resume_edu_title"))}</h2>
         <article class="timeline-item">
           <div>
             <div class="timeline-period">${esc(RESUME.education.period)}</div>
@@ -271,7 +271,7 @@
       </section>
 
       <section>
-        <h2 class="sec-kicker" style="margin-bottom:12px;">05 / ${esc(ui("resume_add_title"))}</h2>
+        <h2 class="sec-kicker" style="margin-bottom:12px;">${esc(ui("resume_add_title"))}</h2>
         <div class="surface-card" style="padding:20px 24px;">
           <ul class="cap-list" style="margin:0;gap:8px;">
             ${RESUME.additional[lang].map((it) => `<li style="font-size:0.88rem;"><span class="cap-bullet"></span><span>${esc(it)}</span></li>`).join("")}
