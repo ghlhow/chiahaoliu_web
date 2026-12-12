@@ -1157,9 +1157,8 @@
             </div>
             <div class="embed-frame">
               <iframe
-                src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtubeId)}&playsinline=1&rel=0&modestbranding=1"
+                src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtubeId)}&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
                 title="${esc(t(v.label))}"
-                loading="lazy"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen></iframe>
@@ -1208,7 +1207,7 @@
                   <span style="font-size:0.9rem;font-weight:500;">${esc(t(v.label))}</span>
                 </div>
                 <div class="embed-frame">
-                  <video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;">
+                  <video autoplay loop muted controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;">
                     <source src="${esc(v.mp4)}" type="video/mp4" />
                   </video>
                 </div>
@@ -1222,9 +1221,8 @@
                 </div>
                 <div class="embed-frame">
                   <iframe
-                    src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtubeId)}&playsinline=1&rel=0&modestbranding=1"
+                    src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtubeId)}&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
                     title="${esc(t(v.label))}"
-                    loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen></iframe>
@@ -1293,9 +1291,7 @@
         const regLoc = registerGallery(loc.gallery || []);
         const locVideoHtml = (loc.video && loc.video.youtubeId) ? (() => {
           const vidId = esc(loc.video.youtubeId);
-          const ytParams = loc.video.autoplay
-            ? `autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`
-            : `rel=0&modestbranding=1`;
+          const ytParams = `autoplay=1&mute=1&loop=1&playlist=${vidId}&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
           return `
           <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
