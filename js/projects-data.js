@@ -294,6 +294,16 @@ window.PORTFOLIO_DATA = {
             "en": "Raw In-App Captures: All 3D reconstruction images are captured directly from the Portyl app (Unity) with no AI or external post-processing. Team & Studio Attribution: On-site archaeological 3D scans were provided by Histoury Inc. (https://histoury.com/). Human character models were created by teammates; ChiaHao handled in-scene placement and walking path setup.",
             "zh": "實機直出聲明：所有 3D 重建畫面皆為 Portyl App（Unity）內直接擷取，未經任何 AI 或外部後製修飾。團隊與素材說明：現場考古實景 3D 掃描（3D Scan）由 Histoury Inc.（https://histoury.com/）提供；畫面中之人物角色模型由團隊成員製作，本人負責將角色配置入場景並設定行走路徑。"
           },
+          "video": {
+            "youtubeId": "SmnKUgk_yvo",
+            "url": "https://youtu.be/SmnKUgk_yvo",
+            "autoplay": true,
+            "loop": true,
+            "label": {
+              "en": "House of the Stags — Real-Time AR Walkthrough (4K Raw In-App Capture)",
+              "zh": "牡鹿之家 — 實機即時 AR 漫遊展示（4K App 原生直出）"
+            }
+          },
           "compare": {
             "leftLabel": { "en": "Ruins / Scan", "zh": "遺址掃描" },
             "rightLabel": { "en": "3D Reconstruction", "zh": "3D 即時重建" },

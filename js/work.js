@@ -1291,9 +1291,33 @@
           '<a href="https://histoury.com/" target="_blank" rel="noopener noreferrer" style="color:var(--site-accent);text-decoration:underline;text-underline-offset:3px;">histoury.com</a>'
         );
         const regLoc = registerGallery(loc.gallery || []);
+        const locVideoHtml = (loc.video && loc.video.youtubeId) ? (() => {
+          const vidId = esc(loc.video.youtubeId);
+          const ytParams = loc.video.autoplay
+            ? `autoplay=1&mute=1&loop=1&playlist=${vidId}&rel=0&modestbranding=1&playsinline=1`
+            : `rel=0&modestbranding=1`;
+          return `
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:0.9rem;font-weight:500;">${esc(t(loc.video.label))}</span>
+              <a href="${esc(loc.video.url)}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem;color:var(--site-accent);text-decoration:underline;text-underline-offset:4px;">
+                ${esc(ui("work_watch_yt"))}
+              </a>
+            </div>
+            <div class="embed-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/${vidId}?${ytParams}"
+                title="${esc(t(loc.video.label))}"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+          </div>`;
+        })() : "";
         inner = `
           ${loc.era ? `<div class="mono" style="font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--site-accent);margin-top:-10px;margin-bottom:10px;text-align:center;">${esc(t(loc.era))}</div>` : ""}
           ${loc.summary ? `<p style="max-width:78ch;color:var(--site-ink-dim);line-height:1.7;margin:0 auto 24px;text-align:center;">${esc(t(loc.summary))}</p>` : ""}
+          ${locVideoHtml}
           ${loc.compare ? `<div id="mount-compare-${ch.id}" style="margin-bottom:26px;"></div>` : ""}
           <div class="media-grid-2" style="margin-bottom:28px;">
             <div style="border:1px solid var(--site-line);background:var(--site-surface);padding:18px 20px;border-radius:4px;">
