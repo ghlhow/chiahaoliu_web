@@ -1157,7 +1157,7 @@
             </div>
             <div class="embed-frame">
               <iframe
-                src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?rel=0&modestbranding=1"
+                src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtubeId)}&playsinline=1&rel=0&modestbranding=1"
                 title="${esc(t(v.label))}"
                 loading="lazy"
                 referrerpolicy="strict-origin-when-cross-origin"
@@ -1222,7 +1222,7 @@
                 </div>
                 <div class="embed-frame">
                   <iframe
-                    src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?rel=0&modestbranding=1"
+                    src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtubeId)}&playsinline=1&rel=0&modestbranding=1"
                     title="${esc(t(v.label))}"
                     loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin"

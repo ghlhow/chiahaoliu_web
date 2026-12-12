@@ -129,7 +129,7 @@
     const stageMediaHtml = isVideo
       ? (cur.videoSrc
           ? `<video class="hero-reveal-video" src="${esc(cur.videoSrc)}" ${cur.poster ? `poster="${esc(cur.poster)}"` : ""} autoplay loop muted playsinline ${cur.controls === false ? "" : "controls"}></video>`
-          : `<iframe class="hero-reveal-iframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.youtubeId || "")}?rel=0&modestbranding=1" title="${esc(t(cur.title))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`)
+          : `<iframe class="hero-reveal-iframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.youtubeId || "")}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(cur.youtubeId || "")}&playsinline=1&rel=0&modestbranding=1" title="${esc(t(cur.title))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`)
       : `
           <img class="hero-reveal-img hero-reveal-right" src="${esc(cur.right)}" alt="${esc(t(cur.rightLabel))}" />
           <div class="hero-reveal-overlay" id="hero-reveal-overlay">
