@@ -196,7 +196,6 @@
     mount.innerHTML = `
       <div class="sec-header sec-header--row" style="margin-bottom:32px;">
         <div>
-          <p class="sec-kicker">${esc(ui("resume_kicker"))}</p>
           <h1 class="sec-title" style="font-size:clamp(2rem,4vw,2.8rem);">ChiaHao Liu</h1>
           <p class="sec-sub" style="margin-top:6px;color:var(--site-ink);font-weight:500;">${esc(t(RESUME.headline))}</p>
           <div class="mono" style="margin-top:10px;font-size:0.78rem;color:var(--site-ink-muted);display:flex;flex-wrap:wrap;gap:14px;">
