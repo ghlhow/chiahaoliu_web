@@ -1294,7 +1294,7 @@
         const locVideoHtml = (loc.video && loc.video.youtubeId) ? (() => {
           const vidId = esc(loc.video.youtubeId);
           const ytParams = loc.video.autoplay
-            ? `autoplay=1&mute=1&loop=1&playlist=${vidId}&rel=0&modestbranding=1&playsinline=1`
+            ? `autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`
             : `rel=0&modestbranding=1`;
           return `
           <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px;">
@@ -1306,6 +1306,7 @@
             </div>
             <div class="embed-frame">
               <iframe
+                id="yt-loc-${esc(loc.id)}"
                 src="https://www.youtube.com/embed/${vidId}?${ytParams}"
                 title="${esc(t(loc.video.label))}"
                 referrerpolicy="strict-origin-when-cross-origin"
