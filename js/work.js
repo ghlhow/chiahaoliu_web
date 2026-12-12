@@ -1306,7 +1306,7 @@
             </div>
             <div class="embed-frame">
               <iframe
-                src="https://www.youtube-nocookie.com/embed/${vidId}?${ytParams}"
+                src="https://www.youtube.com/embed/${vidId}?${ytParams}"
                 title="${esc(t(loc.video.label))}"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
