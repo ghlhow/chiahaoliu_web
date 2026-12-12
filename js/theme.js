@@ -7,7 +7,7 @@
   const DEFAULT_THEME = "graphite-charcoal";
 
   const THEMES = [
-    { id: "graphite-charcoal", swatch: "#24262B", border: "#CFA87C", en: "Dark", zh: "深色" },
+    { id: "graphite-charcoal", swatch: "#080C0E", border: "#FECEA8", en: "Dark", zh: "深色" },
     { id: "light", swatch: "#F4F2ED", border: "#999", en: "Light", zh: "淺色" }
   ];
 

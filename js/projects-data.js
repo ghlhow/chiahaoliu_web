@@ -81,34 +81,127 @@ window.PORTFOLIO_DATA = {
     {
       "id": "rome-3d-reconstruction",
       "code": "01",
-      "status": "coming-soon",
+      "status": "ready",
       "featured": true,
       "spotlight": "primary",
       "tier": "flagship",
       "category": "environments",
       "track": "studio",
+      "cover": "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_3d.jpg",
+      "heroImage": "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_3d.jpg",
       "title": {
         "en": "Rome — 3D Historical Reconstruction",
         "zh": "羅馬（Rome）— 古羅馬 3D 歷史重建"
       },
       "subtitle": {
-        "en": "Multi-Location Ancient Rome Environments · Modular Trim Sheets · Unity Mobile AR",
-        "zh": "多地標古羅馬場景重建 · 模組化 Trim Sheet · Unity 行動端即時 AR"
+        "en": "Portyl App · Histoury Inc. · Multi-Location Ancient Rome · Unity Mobile XR / AR",
+        "zh": "Portyl App · Histoury Inc. · 古羅馬多地標 3D 重建 · Unity 行動端即時 XR / AR"
       },
       "categoryLabel": {
         "en": "01 Environments · Historical 3D Reconstruction",
         "zh": "01 環境場景 · 歷史 3D 重建"
       },
       "summary": {
-        "en": "Multi-location historical 3D reconstruction across iconic sites in ancient Rome for real-time mobile AR. Engineered with modular architectural kits, optimized trim sheets, baked lighting, and strict draw-call & memory budgets—each location structured for interactive Ruins-vs-Reconstruction breakdowns.",
-        "zh": "涵蓋古羅馬多個代表性地標（Locations）的行動端即時 AR 歷史 3D 重建系列。採用模組化建築套件、高效 Trim Sheet、燈光烘焙與嚴格的行動端效能控管；各場景與「遺址 ↔ 復原」互動對比模組整理中。"
+        "en": "Real-time mobile XR / AR historical 3D reconstructions of iconic monuments in ancient Rome for the Portyl app by Histoury Inc. Built in Unity with modular architectural kits, optimized trim sheets, and baked lighting to align directly over on-site archaeological scans. All 3D reconstruction captures are raw in-app Unity outputs with no AI or external post-processing.",
+        "zh": "為 Histoury Inc. 旗下 Portyl App 製作的古羅馬代表性地標行動端即時 XR / AR 歷史 3D 重建系列。於 Unity 引擎中採用模組化建築套件、高效 Trim Sheet 與燈光烘焙管線打造，與現場考古掃描實景精準對齊。所有 3D 重建畫面皆為 App 實機直出，無任何 AI 或外部後製修飾。"
       },
-      "tools": ["Unity", "Autodesk Maya", "Substance 3D Painter", "Substance 3D Designer", "Mobile AR"],
+      "tools": ["Unity", "Autodesk Maya", "Substance 3D Painter", "Substance 3D Designer", "Mobile XR / AR"],
       "badges": [
-        { "en": "Multi-Location · Coming Soon", "zh": "多地標場景 · 籌備中" },
-        { "en": "Unity Mobile AR", "zh": "Unity 行動 AR" }
+        { "en": "Portyl · Histoury Inc.", "zh": "Portyl · Histoury Inc." },
+        { "en": "Ruins ↔ 3D Sliders", "zh": "遺址 ↔ 3D 互動對比" }
       ],
-      "cover": ""
+      "links": {
+        "studio": "https://histoury.com/",
+        "appStore": "https://apps.apple.com/us/app/portyl/id6743223138",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.histoury.histoury&referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic%26utm_campaign%3Dhistoury.com"
+      },
+      "metadata": [
+        {
+          "label": { "en": "Product / Studio", "zh": "產品與團隊" },
+          "value": { "en": "Portyl App · Histoury Inc.", "zh": "Portyl App · Histoury Inc." }
+        },
+        {
+          "label": { "en": "Platform & Capture", "zh": "平台與畫面來源" },
+          "value": { "en": "Mobile XR / AR · Raw In-App", "zh": "行動端 XR / AR · 實機直出" }
+        },
+        {
+          "label": { "en": "Engine & Lighting", "zh": "引擎與燈光管線" },
+          "value": { "en": "Unity · Baked Lightmaps", "zh": "Unity · 烘焙燈光貼圖" }
+        },
+        {
+          "label": { "en": "My Role", "zh": "個人負責項目" },
+          "value": { "en": "Colosseum Modeling, 3D Alignment, Asset Optimization & Dressing", "zh": "競技場主體建模、3D 對齊、資產行動端優化與擺設" }
+        }
+      ],
+      "locations": [
+        {
+          "id": "colosseum",
+          "code": "01",
+          "title": {
+            "en": "The Colosseum (Flavian Amphitheatre)",
+            "zh": "羅馬競技場（The Colosseum / 弗拉維圓形劇場）"
+          },
+          "era": {
+            "en": "~80–315 AD · Imperial Rome",
+            "zh": "約西元 80–315 年 · 古羅馬帝國時期"
+          },
+          "summary": {
+            "en": "The iconic Flavian Amphitheatre reconstructed at full exterior scale for real-time mobile AR inside Unity—restoring the complete four-tier travertine arcade, bronze shields, upper-level statues, imperial entrance portico, and banners aligned directly over the present-day ruins.",
+            "zh": "於 Unity 行動端即時 AR 環境中全比例重建羅馬競技場（弗拉維圓形劇場）外觀——完整復原四層石灰華拱廊、頂層青銅盾飾、拱門雕像、帝國入口門廊與旗幟，並與現存遺址實景精準對齊。"
+          },
+          "responsibilities": {
+            "en": [
+              "Modeled the entire Colosseum architecture and matched its 3D proportions directly against the on-site archaeological reference and scan geometry.",
+              "Optimized marketplace statue assets (polycount and performance tuning) for real-time mobile XR / AR deployment.",
+              "Placed all statues and architectural props (shields, banners, and facade dressing) across the Colosseum structure."
+            ],
+            "zh": [
+              "獨立負責整座羅馬競技場主體建築建模，並與現場考古參考及掃描幾何進行精準 3D 比例對齊。",
+              "針對 Marketplace 雕像素材進行行動端效能優化（面數與資源調整），使其符合手機即時 XR / AR 運行需求。",
+              "負責競技場本體所有拱門雕像與建築道具（盾飾、旗幟與外牆裝飾等）的場景擺設（Set Dressing）。"
+            ]
+          },
+          "creditsNote": {
+            "en": "Raw In-App Captures: All 3D reconstruction images are captured directly from the Portyl app (Unity) with no AI or external post-processing. Team & Asset Attribution: Studio production and on-site captures by Histoury Inc. (https://histoury.com/). All outside set dressing and surrounding environment elements beyond the Colosseum building itself (plaza, background landmarks, crowd characters, and animals) were completed by other artists at the company. Statues were sourced from marketplace packs and optimized by ChiaHao for mobile performance prior to placement.",
+            "zh": "實機直出聲明：所有 3D 重建畫面皆為 Portyl App（Unity）內直接擷取，未經任何 AI 或外部後製修飾。團隊與素材說明：專案出品與現場實景採集為 Histoury Inc.（https://histoury.com/）；除了羅馬競技場本體建築之外，其餘外部場景擺設（Outside Set Dressing）與周邊環境元素（廣場、背景地標、人物與動物等）皆由公司其他美術師完成；雕像採用 Marketplace 素材並經本人進行行動端優化後配置入場景。"
+          },
+          "compare": {
+            "leftLabel": { "en": "Ruins / Present Day", "zh": "現存遺址" },
+            "rightLabel": { "en": "3D Reconstruction", "zh": "3D 即時重建" },
+            "pairs": [
+              {
+                "label": { "en": "01 Exterior Arcade & Chariot Plaza", "zh": "01 外牆拱廊與戰車廣場視角" },
+                "left": "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_ruins.jpg",
+                "right": "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_3d.jpg"
+              },
+              {
+                "label": { "en": "02 Imperial Entrance Portico & Outer Ring", "zh": "02 帝國入口門廊與完整外環" },
+                "left": "assets/works/rome-3d-reconstruction/web/colosseum_02_portico_ruins.jpg",
+                "right": "assets/works/rome-3d-reconstruction/web/colosseum_02_portico_3d.jpg"
+              },
+              {
+                "label": { "en": "03 Southwest Plaza & Arch of Constantine", "zh": "03 西南廣場與君士坦丁凱旋門遠景" },
+                "left": "assets/works/rome-3d-reconstruction/web/colosseum_03_plaza_ruins.jpg",
+                "right": "assets/works/rome-3d-reconstruction/web/colosseum_03_plaza_3d.jpg"
+              }
+            ]
+          },
+          "gallery": [
+            {
+              "src": "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_3d.jpg",
+              "label": { "en": "Colosseum Exterior Arcade & Chariot Plaza (Raw Unity Capture)", "zh": "羅馬競技場外牆拱廊與戰車廣場（Unity 實機直出）" }
+            },
+            {
+              "src": "assets/works/rome-3d-reconstruction/web/colosseum_02_portico_3d.jpg",
+              "label": { "en": "Imperial Entrance Portico & Complete Outer Ring", "zh": "帝國入口門廊與完整四層外環" }
+            },
+            {
+              "src": "assets/works/rome-3d-reconstruction/web/colosseum_03_plaza_3d.jpg",
+              "label": { "en": "Southwest Plaza View Toward the Arch of Constantine", "zh": "西南廣場視角與遠景君士坦丁凱旋門" }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "herculaneum-3d-reconstruction",

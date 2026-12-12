@@ -4,7 +4,7 @@ These rules apply automatically to every conversation in this workspace. Always 
 
 ## 1. Locked Design, Theme & Language Standards
 - **Aesthetic**: Minimalist dark-gallery / Marmoset Toolbag / Braun-Leica editorial precision (`1px` hairlines, tabular-nums monospace indices, clean framing). Never use cheap blue/purple gradients, neon glow borders, or particle backgrounds.
-- **Themes (Locked to 2)**: Default is **`graphite-charcoal`** (`#1A1B1E` / `#24262B` / accent `#CFA87C`); switcher in header only offers **`Dark` / `深色` (`graphite-charcoal`)** and **`Light` / `淺色` (`light`)**. Do not re-add the earlier multi-theme switcher unless explicitly requested.
+- **Themes (Locked to 2)**: Default is **`graphite-charcoal`** (Deep Obsidian `#080C0E` / `#10181C` / accent `#FECEA8` / hero-accent `#1AD1B9`); switcher in header only offers **`Dark` / `深色` (`graphite-charcoal`)** and **`Light` / `淺色` (`light`)**. Do not re-add the earlier multi-theme switcher unless explicitly requested.
 - **Bilingual (`EN` + `繁體中文`)**: Default language is **English (`en`)**. Chinese UI, copy, titles, summaries, and chapter labels MUST be written in **Traditional Chinese (`繁體中文`)** — never Simplified Chinese on the website.
 - **Zero External Dev Dependencies & Zero Base64**: Pure native HTML5 + CSS (`css/tokens.css`, `css/site.css`) + Vanilla JS (`js/`). Never embed `data:image/` Base64 into production HTML/JS, and never reference `gstatic.com/antigravity/web/dev/tailwindcss.min.js`.
 - **Contact & Privacy**:
@@ -24,9 +24,10 @@ Every project has **1 primary category** (no duplicate URLs) and a `track` (`stu
 2. **Data Update (`projects.json`)**:
    - Move the work from `migrationQueue` into `works` with `status: "ready"`, sequential `code`, bilingual `en` & `zh` (Traditional Chinese) fields, accurate `tools`, 4-item `metadata`, `badges`, `track`, `tier`, and image arrays.
    - **Always regenerate `js/projects-data.js`** (`window.PORTFOLIO_DATA = <projects.json>;`) immediately after editing `projects.json` so offline `file://` double-clicking stays 100% synced.
-3. **Showcase Page (`js/work.js`)**:
+3. **Showcase Page (`js/work.js`) & Homepage Hero (`js/home.js`)**:
    - Follow the **Zero-Hidden-Tabs Vertical Editorial Flow**: Sticky Chapter Jump Bar, Full-bleed Hero with **Uniform Hero Software Tags** on the right, 4-column Executive Metadata Strip, and vertical chapters.
    - Reuse shared widgets from `js/components.js` (`SiteUI.Lightbox`, `SiteUI.renderDragSlider`, `SiteUI.renderSkuConfigurator`, `SiteUI.initScrollSpy`), `youtube-nocookie.com` embeds with YouTube fallback links, and Sketchfab embeds when applicable.
+   - **Homepage Hero Switcher (`LOUPE_SLIDES` in `js/home.js`)**: Supports mixed slide types in the same switcher — `type: "slider"` (default, horizontal drag-split comparison) and `type: "video"` (using `videoSrc` for silent-loop local MP4/WebM or `youtubeId` for YouTube embed).
 4. **Verification**:
    - Validate `projects.json` syntax and confirm all referenced `assets/...` files exist (0 missing).
    - Preview locally via `preview.ps1` (`http://localhost:8088/`) and verify 0 console errors, 0 broken images, both `EN` and `繁中`, and both `Dark` and `Light` themes.
@@ -46,4 +47,5 @@ Applies to flagship slots `01 Rome`, `02 Herculaneum`, and `03 Pompeii` (referen
 - **Metadata Strip & Visual Presentation**:
   - **4-Column Executive Metadata Strip**: Standardize around `Product / Studio` (`Portyl App · Histoury Inc.`), `Platform & Budget` (`Mobile XR · 30 FPS`), `Engine & Lighting` (`Unity · Baked Lightmaps`), and `My Role`.
   - **Rhythm & Interactivity**: Alternate Unity beauty shots with corresponding **PBR Material / Hero Prop Breakdowns** (Lit / Albedo / Roughness / Normal). Whenever same-camera pairs exist, upgrade static splits to interactive `SiteUI.renderDragSlider` comparisons (**Ruins / Scan ↔ 3D Reconstruction**, or **Final Lit ↔ Breakdown**).
+  - **Automated Diagonal PBR Breakdown Compositing**: When the user provides same-camera, same-resolution render passes (2–5 passes, e.g., `Lit`, `Albedo/BaseColor`, `Specular/Roughness`, `Normal`, `Wireframe`), batch-composite them via Python (`Pillow`/`numpy`) into Olga-style diagonal multi-pass breakdown sheets with consistent angle and crisp hairline dividers — exporting both Web-optimized `.jpg` (`assets/works/<slug>/web/`) and high-res originals (for ArtStation) while keeping the source passes available for interactive drag sliders.
 - **New-Conversation Intake Checklist**: Whenever a new conversation begins building `Rome`, `Herculaneum`, or `Pompeii`, confirm with the user before writing copy: (1) list of locations & historical eras, (2) exact personal responsibilities vs. team/marketplace assets per location, (3) actual engine/mobile specs (FPS, lightmap size, etc.), and (4) whether images are raw Unity captures and whether scan/ruins-to-reconstruction slider pairs are available.

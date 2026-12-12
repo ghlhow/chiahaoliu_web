@@ -98,6 +98,42 @@
   - **多配色影棚配置器（Multi-Colorway Studio Configurator）**：针对多 SKU 商业产品，支持 `Single SKU`（单色高清切换）与 `Split Compare`（同屏双色左右并排对比）。
   - **全屏灯箱检视器（Fullscreen Lightbox）**：全站任意渲染图、节点图、白模与布线图均支持点击全屏高清放大，支持界面翻页按钮及键盘 `←` / `→` / `ESC` 快捷浏览。
 
+### 4.3 歷史 3D 重建旗艦頁規範（Histoury Inc. / Portyl App — Rome · Herculaneum · Pompeii）
+- **參考標竿**：同事 Olga Rudi 於 ArtStation 發表的 Portyl / Histoury Inc. 專案展示（`https://oli-r.artstation.com/projects/gwJR3P?album_id=14837762`）。
+- **4 欄規格條（Executive Metadata Strip）標準欄位**：
+  1. `Product / Studio`：`Portyl App · Histoury Inc.`（附連結 `https://histoury.com/`）
+  2. `Platform & Budget`：`Mobile XR · 30 FPS`（依各場景實際規格填寫）
+  3. `Engine & Lighting`：`Unity · Baked Lightmaps`（如 `1× 1K Lightmap · Modular Trims`）
+  4. `My Role`：核心管線職責（如 `Environment Modeling · Scan Alignment · Unity Setup`）
+- **雙語文案模板（`EN` + `繁體中文`，單一地標章節適用）**：
+  - **EN Template**：
+    > Built for the **Portyl** app by **Histoury Inc.** ([histoury.com](https://histoury.com/)). A real-time mobile XR reconstruction of **{Site Name}** circa **{Era}**, optimized to run on mobile devices at **{FPS} FPS** with **{Lightmap / Optimization Spec}**.
+    >
+    > **My Responsibilities**
+    > - {e.g., Modeling & texturing main architectural structures / modular trim sheets}
+    > - {e.g., Matching architectural proportions against the real-world archaeological scan scene}
+    > - {e.g., In-engine Unity scene setup — baked lighting, set dressing, and atmospheric particles}
+    >
+    > **Historical Highlights & Authenticity**: Restored key elements including {Key Landmarks / Artifacts}. All renders are captured directly from the Unity editor with no AI or external post-processing.
+    >
+    > **Team & Shared Assets**: This site was a team production. Supporting assets such as {e.g., generalized props, foliage} were sourced from asset libraries, and select elements ({e.g., specific statues, columns, or trims}) were created by fellow artists on the team.
+  - **繁體中文模板（網站公開顯示一律使用繁體中文）**：
+    > 本場景為 **Histoury Inc.** 旗下 **Portyl App**（[histoury.com](https://histoury.com/)）製作之行動端即時 XR 歷史重建作品，重現 **{地標名稱}** 於 **{年代}** 的建築風貌，針對行動裝置效能最佳化，以 **{FPS} FPS** 即時運行並採用 **{Lightmap／效能規格}**。
+    >
+    > **個人負責項目**
+    > - {例如：主體建築結構建模、模組化 Trim Sheet 與 PBR 材質製作}
+    > - {例如：對齊考古實景掃描模型（Scan Scene）之建築比例與空間定位}
+    > - {例如：Unity 引擎場景整合（烘焙燈光、場景佈置與粒子氛圍）}
+    >
+    > **歷史還原亮點與畫面真實性**：重點復原 {關鍵文物／建築構件}；所有圖片皆為 Unity 編輯器原生直出截圖，未經 AI 或外部後製修圖。
+    >
+    > **團隊協作與共用資產說明**：本遺址為團隊協作專案；部分輔助元素（如 {通用道具、植栽}）取自資產庫，部分構件（如 {特定雕像、柱體或部分 Trim}）由團隊其他美術師製作。
+- **視覺與互動節奏**：
+  - 同一城市頁面以 **Sticky Chapter Jump Bar** 區分多個遺址（`01 Site A · 02 Site B · ...`）。
+  - 每個遺址交替編排 **Unity 實景渲染大圖** 與對應區域的 **PBR 材質／重點文物拆解圖**（Lit / Albedo / Roughness / Normal）。
+  - **斜切多通道 PBR 拆解自動合成**：當提供同機位、同解析度的多通道圖（2–5 張，如 `Lit`、`Albedo`、`Specular/Roughness`、`Normal`、`Wireframe`），以 Python 腳本批次合成統一斜切角度與細分割線的拆解圖，同步輸出網站用 Web `.jpg` 與 ArtStation 用高解析原圖（可選無字純淨版或極簡等寬標籤版）。
+  - 凡有同機位素材（如 **考古遺址／掃描檔 ↔ 3D 重建完成態**，或 **Unity 完稿 ↔ 線框／白模／貼圖通道**），一律優先以 `SiteUI.renderDragSlider` 互動滑塊呈現。
+
 ---
 
 ## 5. 各个作品页的清单与内容要点（Project Inventory）

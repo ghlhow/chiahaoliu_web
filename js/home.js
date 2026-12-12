@@ -11,11 +11,21 @@
   let loupeIdx = 0;
   let loupeRafId = null;
 
-  /* ---------- Top Interactive 3D X-Ray Loupe Slides (7 Pixel-Aligned Pairs) ---------- */
+  /* ---------- Top Interactive 3D X-Ray Loupe Slides (8 Pixel-Aligned Pairs) ---------- */
   const LOUPE_SLIDES = [
     {
-      id: "herculaneum-3d-reconstruction",
+      id: "rome-3d-reconstruction",
       code: "01",
+      short: { en: "Rome Colosseum", zh: "羅馬競技場" },
+      title: { en: "Rome · The Colosseum (~80–315 AD)", zh: "羅馬 · 羅馬競技場（約西元 80–315 年）" },
+      leftLabel: { en: "3D Reconstruction (Unity)", zh: "3D 即時重建（Unity）" },
+      rightLabel: { en: "Ruins / Present Day", zh: "現存遺址" },
+      left: "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_3d.jpg",
+      right: "assets/works/rome-3d-reconstruction/web/colosseum_01_exterior_ruins.jpg"
+    },
+    {
+      id: "herculaneum-3d-reconstruction",
+      code: "02",
       short: { en: "Herculaneum AR", zh: "赫庫蘭尼姆 AR" },
       title: { en: "Herculaneum · House of the Stags (~79 AD)", zh: "赫庫蘭尼姆 · 牡鹿之家（約西元 79 年）" },
       leftLabel: { en: "3D Reconstruction (Unity)", zh: "3D 即時重建（Unity）" },
@@ -25,7 +35,7 @@
     },
     {
       id: "pompeii-3d-reconstruction",
-      code: "02",
+      code: "03",
       short: { en: "Pompeii Theatre", zh: "龐貝大劇院" },
       title: { en: "Pompeii · Large Theatre (Teatro Grande)", zh: "龐貝 · 大劇院（Teatro Grande）" },
       leftLabel: { en: "3D Reconstruction (Unity)", zh: "3D 即時重建（Unity）" },
@@ -35,7 +45,7 @@
     },
     {
       id: "espresso-machine",
-      code: "03",
+      code: "04",
       short: { en: "Espresso Machine", zh: "咖啡機配色" },
       title: { en: "Ascaso Espresso Machine · Multi-SKU", zh: "Ascaso 義式濃縮咖啡機 · 多配色" },
       leftLabel: { en: "Matte Charcoal", zh: "霧面炭黑 SKU" },
@@ -45,7 +55,7 @@
     },
     {
       id: "my-ideal-gym",
-      code: "04",
+      code: "05",
       short: { en: "My Ideal Gym", zh: "現代健身房" },
       title: { en: "My Ideal Gym Visualization", zh: "現代健身房空間視覺" },
       leftLabel: { en: "Final Render", zh: "最終實景算圖" },
@@ -55,7 +65,7 @@
     },
     {
       id: "cosmetic-bottle-viz",
-      code: "05",
+      code: "06",
       short: { en: "Cosmetic Bottle", zh: "美妝精華瓶" },
       title: { en: "Cosmetic Bottle 3D Visualization", zh: "精品美妝精華瓶商業 3D" },
       leftLabel: { en: "Glass & Gold Lookdev", zh: "玻璃金屬精渲" },
@@ -65,7 +75,7 @@
     },
     {
       id: "architecture-project-a10",
-      code: "06",
+      code: "07",
       short: { en: "Project A10", zh: "建築 A10" },
       title: { en: "Architecture Visualization — Project A10", zh: "現代建築視覺 — Project A10" },
       leftLabel: { en: "Final Render", zh: "最終實景算圖" },
@@ -75,7 +85,7 @@
     },
     {
       id: "toaster-3d-visualization",
-      code: "07",
+      code: "08",
       short: { en: "Toaster CGI", zh: "烤麵包機" },
       title: { en: "Toaster 3D Visualization", zh: "烤麵包機商業 3D 視覺" },
       leftLabel: { en: "Anodized Lookdev", zh: "陽極金屬算圖" },
@@ -107,23 +117,20 @@
 
     const zh = getLang() === "zh";
     const cur = LOUPE_SLIDES[loupeIdx] || LOUPE_SLIDES[0];
+    const isVideo = cur.type === "video";
+    const totalStr = String(LOUPE_SLIDES.length).padStart(2, "0");
 
-    mount.innerHTML = `
-      <div class="loupe-hero-wrap">
-        <div class="loupe-toolbar">
-          <span class="loupe-hint mono">
-            ${zh ? "滑鼠左右滑過或拖曳即時對比" : "GLIDE OR DRAG HORIZONTALLY TO COMPARE"}
-          </span>
-          <div class="reveal-switcher" role="tablist" aria-label="Interactive Breakdown Selector">
-            ${LOUPE_SLIDES.map((s, i) => `
-              <button type="button" role="tab" aria-selected="${i === loupeIdx}" data-loupe-idx="${i}" class="reveal-pill ${i === loupeIdx ? "is-active" : ""}">
-                <span>${esc(t(s.short))}</span>
-              </button>
-            `).join("")}
-          </div>
-        </div>
+    const hintText = isVideo
+      ? (cur.videoSrc
+          ? (zh ? "即時動態循環展示 · 切換頁籤瀏覽對比作品" : "REAL-TIME VIDEO LOOP · SWITCH TABS TO COMPARE")
+          : (zh ? "即時影片展示 · 點擊播放或切換頁籤" : "REAL-TIME VIDEO SHOWCASE · PLAY OR SWITCH TABS"))
+      : (zh ? "滑鼠左右滑過或拖曳即時對比" : "GLIDE OR DRAG HORIZONTALLY TO COMPARE");
 
-        <div class="hero-reveal-stage" id="hero-reveal-stage" tabindex="0" role="slider" aria-label="Interactive 3D Breakdown Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    const stageMediaHtml = isVideo
+      ? (cur.videoSrc
+          ? `<video class="hero-reveal-video" src="${esc(cur.videoSrc)}" ${cur.poster ? `poster="${esc(cur.poster)}"` : ""} autoplay loop muted playsinline ${cur.controls === false ? "" : "controls"}></video>`
+          : `<iframe class="hero-reveal-iframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.youtubeId || "")}?rel=0&modestbranding=1" title="${esc(t(cur.title))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`)
+      : `
           <img class="hero-reveal-img hero-reveal-right" src="${esc(cur.right)}" alt="${esc(t(cur.rightLabel))}" />
           <div class="hero-reveal-overlay" id="hero-reveal-overlay">
             <img class="hero-reveal-img hero-reveal-left" src="${esc(cur.left)}" alt="${esc(t(cur.leftLabel))}" />
@@ -140,10 +147,29 @@
 
           <div class="hero-reveal-badge hero-reveal-badge--l mono">${esc(t(cur.leftLabel))}</div>
           <div class="hero-reveal-badge hero-reveal-badge--r mono">${esc(t(cur.rightLabel))}</div>
+        `;
 
-          <div class="hero-reveal-footer">
+    mount.innerHTML = `
+      <div class="loupe-hero-wrap">
+        <div class="loupe-toolbar">
+          <span class="loupe-hint mono">${hintText}</span>
+          <div class="reveal-switcher" role="tablist" aria-label="Interactive Breakdown Selector">
+            ${LOUPE_SLIDES.map((s, i) => `
+              <button type="button" role="tab" aria-selected="${i === loupeIdx}" data-loupe-idx="${i}" class="reveal-pill ${i === loupeIdx ? "is-active" : ""}">
+                ${s.type === "video" ? `<span class="reveal-pill-icon" aria-hidden="true">▶</span>` : ""}
+                <span>${esc(t(s.short))}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="hero-reveal-stage ${isVideo ? "is-video" : ""}" id="hero-reveal-stage" ${isVideo ? "" : 'tabindex="0" role="slider" aria-label="Interactive 3D Breakdown Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"'}>
+          ${stageMediaHtml}
+          ${isVideo && cur.badge ? `<div class="hero-reveal-badge hero-reveal-badge--l mono">${esc(t(cur.badge))}</div>` : ""}
+
+          <div class="hero-reveal-footer ${isVideo ? "is-video-footer" : ""}">
             <div>
-              <span class="mono hero-reveal-code">${cur.code} / 0${LOUPE_SLIDES.length}</span>
+              <span class="mono hero-reveal-code">${cur.code} / ${totalStr}</span>
               <span class="hero-reveal-name">${esc(t(cur.title))}</span>
             </div>
             <a href="work.html?id=${encodeURIComponent(cur.id)}" class="hero-reveal-cta mono">
@@ -160,6 +186,8 @@
         renderLoupeHero();
       });
     });
+
+    if (isVideo) return;
 
     const stage = mount.querySelector("#hero-reveal-stage");
     const overlay = mount.querySelector("#hero-reveal-overlay");
