@@ -1,7 +1,7 @@
 window.PORTFOLIO_DATA = {
   "artist": {
     "name": "ChiaHao Liu",
-    "nameZh": "劉嘉豪",
+    "nameZh": "劉家豪",
     "role": {
       "en": "Senior 3D Artist · Environment, Hard-Surface & Commercial CGI",
       "zh": "資深 3D 美術師 · 環境場景、硬表面資產與商業 CGI"

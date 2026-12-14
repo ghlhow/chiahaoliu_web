@@ -5,6 +5,7 @@
 (function () {
   const THEME_KEY = "chl_theme";
   const DEFAULT_THEME = "graphite-charcoal";
+  const BASE = window.SITE_BASE || "";
 
   const THEMES = [
     { id: "graphite-charcoal", swatch: "#080C0E", border: "#FECEA8", en: "Dark", zh: "深色" },
@@ -50,7 +51,7 @@
       <header class="site-header">
         <div class="container header-inner">
           <div class="brand-group">
-            <a href="index.html" class="brand-link">
+            <a href="${BASE}index.html" class="brand-link">
               <span class="brand-dot" aria-hidden="true"></span>
               <span>ChiaHao Liu</span>
             </a>
@@ -58,9 +59,9 @@
           </div>
 
           <nav class="nav-links" aria-label="Primary Navigation">
-            <a href="index.html#sec-works" class="${active === "home" || active === "work" ? "is-active" : ""}" data-i18n="nav_works"></a>
-            <a href="resume.html" class="${active === "resume" ? "is-active" : ""}" data-i18n="nav_resume"></a>
-            <a href="index.html#sec-contact" data-i18n="nav_contact"></a>
+            <a href="${BASE}index.html#sec-works" class="${active === "home" || active === "work" ? "is-active" : ""}" data-i18n="nav_works"></a>
+            <a href="${BASE}resume.html" class="${active === "resume" ? "is-active" : ""}" data-i18n="nav_resume"></a>
+            <a href="${BASE}index.html#sec-contact" data-i18n="nav_contact"></a>
           </nav>
 
           <div class="header-controls no-scrollbar">
@@ -110,7 +111,7 @@
             <a href="mailto:ghlhow@gmail.com">ghlhow@gmail.com</a>
             <a href="https://www.linkedin.com/in/chiahaoliu" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://ghlhow.artstation.com" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
-            <a href="resume.html" data-i18n="nav_resume"></a>
+            <a href="${BASE}resume.html" data-i18n="nav_resume"></a>
           </div>
         </div>
       </footer>

@@ -95,14 +95,19 @@
     }
   ];
 
+  function workHref(id) {
+    const slug = encodeURIComponent(id);
+    return window.location.protocol === "file:"
+      ? `works/${slug}/index.html`
+      : `works/${slug}/`;
+  }
+
   async function loadData() {
+    if (window.PORTFOLIO_DATA) return window.PORTFOLIO_DATA;
     try {
       const res = await fetch("projects.json");
       if (res.ok) return await res.json();
-    } catch (_) {
-      // Fallback for file:// browsing
-    }
-    if (window.PORTFOLIO_DATA) return window.PORTFOLIO_DATA;
+    } catch (_) {}
     throw new Error("Unable to load projects.json");
   }
 
@@ -131,9 +136,9 @@
           ? `<video class="hero-reveal-video" src="${esc(cur.videoSrc)}" ${cur.poster ? `poster="${esc(cur.poster)}"` : ""} autoplay loop muted playsinline ${cur.controls === false ? "" : "controls"}></video>`
           : `<iframe class="hero-reveal-iframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.youtubeId || "")}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(cur.youtubeId || "")}&playsinline=1&rel=0&modestbranding=1" title="${esc(t(cur.title))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`)
       : `
-          <img class="hero-reveal-img hero-reveal-right" src="${esc(cur.right)}" alt="${esc(t(cur.rightLabel))}" />
+          <img class="hero-reveal-img hero-reveal-right" src="${esc(cur.right)}" alt="${esc(t(cur.rightLabel))}" ${loupeIdx === 0 ? 'fetchpriority="high"' : ""} decoding="async" />
           <div class="hero-reveal-overlay" id="hero-reveal-overlay">
-            <img class="hero-reveal-img hero-reveal-left" src="${esc(cur.left)}" alt="${esc(t(cur.leftLabel))}" />
+            <img class="hero-reveal-img hero-reveal-left" src="${esc(cur.left)}" alt="${esc(t(cur.leftLabel))}" ${loupeIdx === 0 ? 'fetchpriority="high"' : ""} decoding="async" />
           </div>
 
           <div class="hero-reveal-line" id="hero-reveal-line">
@@ -172,7 +177,7 @@
               <span class="mono hero-reveal-code">${cur.code} / ${totalStr}</span>
               <span class="hero-reveal-name">${esc(t(cur.title))}</span>
             </div>
-            <a href="work.html?id=${encodeURIComponent(cur.id)}" class="hero-reveal-cta mono">
+            <a href="${workHref(cur.id)}" class="hero-reveal-cta mono">
               ${zh ? "檢視完整作品 →" : "Inspect Breakdown →"}
             </a>
           </div>
@@ -287,15 +292,16 @@
         const toolsLine = (w.tools || []).slice(0, 3).join(" · ");
 
         if (isReady) {
+          const href = workHref(w.id);
           return `
-            <div class="cat-strip" data-work-href="work.html?id=${encodeURIComponent(w.id)}" role="button" tabindex="0">
-              <img src="${esc(w.cover)}" alt="${esc(t(w.title))}" class="pillar-img" loading="lazy" />
+            <div class="cat-strip" data-work-href="${href}" role="button" tabindex="0">
+              <img src="${esc(w.cover)}" alt="${esc(t(w.title))}" class="pillar-img" loading="lazy" decoding="async" />
               <div class="pillar-scrim"></div>
               <div class="strip-content">
                 <h3 class="strip-title">${esc(t(w.title))}</h3>
                 ${toolsLine ? `<p class="strip-sub">${esc(toolsLine)}</p>` : ""}
                 <div class="strip-actions">
-                  <a href="work.html?id=${encodeURIComponent(w.id)}" class="pillar-btn pillar-btn--primary mono">
+                  <a href="${href}" class="pillar-btn pillar-btn--primary mono">
                     ${zh ? "檢視作品 →" : "View Work →"}
                   </a>
                 </div>

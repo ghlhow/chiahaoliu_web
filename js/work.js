@@ -7,15 +7,29 @@
   const { esc, Lightbox, renderDragSlider, renderSkuConfigurator, initScrollSpy } = window.SiteUI;
   const { t, ui, getLang } = window.SiteI18n;
 
+  const BASE = window.SITE_BASE || "";
   let DATA = null;
   let WORK = null;
 
+  function assetUrl(p) {
+    if (!p) return "";
+    if (/^(https?:)?\/\//i.test(p) || p.startsWith("data:") || (BASE && p.startsWith(BASE))) return p;
+    return BASE + p;
+  }
+
+  function workHref(id) {
+    const slug = encodeURIComponent(id);
+    return window.location.protocol === "file:"
+      ? `${BASE}works/${slug}/index.html`
+      : `${BASE}works/${slug}/`;
+  }
+
   async function loadData() {
+    if (window.PORTFOLIO_DATA) return window.PORTFOLIO_DATA;
     try {
-      const res = await fetch("projects.json");
+      const res = await fetch(`${BASE}projects.json`);
       if (res.ok) return await res.json();
     } catch (_) {}
-    if (window.PORTFOLIO_DATA) return window.PORTFOLIO_DATA;
     throw new Error("Unable to load projects.json");
   }
 
@@ -1047,6 +1061,10 @@
     if (!root || !WORK) return;
 
     document.title = `${t(WORK.title)} — ChiaHao Liu | Senior 3D Artist`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && WORK.summary) metaDesc.setAttribute("content", t(WORK.summary));
+    const canonLink = document.querySelector('link[rel="canonical"]');
+    if (canonLink) canonLink.setAttribute("href", `https://www.chiahaoliu.com/works/${encodeURIComponent(WORK.id)}/`);
     const crumbEl = document.getElementById("header-crumb");
     if (crumbEl) crumbEl.textContent = `/ Works / ${WORK.code} ${t(WORK.title)}`;
 
@@ -1057,7 +1075,7 @@
       chapSlot.innerHTML = `
         <nav class="chapter-nav" aria-label="Project Chapters">
           <div class="container chapter-nav-inner no-scrollbar">
-            <a href="index.html#sec-works" class="chap-link" style="color:var(--site-ink-muted);">${esc(ui("work_back"))}</a>
+            <a href="${BASE}index.html#sec-works" class="chap-link" style="color:var(--site-ink-muted);">${esc(ui("work_back"))}</a>
             <span style="opacity:0.25;">|</span>
             ${chapters.map((ch) => `<a href="#${ch.id}" data-chapter="${ch.id}" class="chap-link">${esc(ch.nav.replace(/^\d+\s+/, ""))}</a>`).join("")}
           </div>
@@ -1077,12 +1095,13 @@
       return items.map((item) => {
         const idx = allLightboxItems.length;
         const caption = itemLabel(item);
-        allLightboxItems.push({ src: item.src, label: caption });
-        return { ...item, displayLabel: caption, lbIdx: idx };
+        const resolvedSrc = assetUrl(item.src);
+        allLightboxItems.push({ src: resolvedSrc, label: caption });
+        return { ...item, src: resolvedSrc, displayLabel: caption, lbIdx: idx };
       });
     }
 
-    const heroSrc = WORK.heroImage || WORK.cover;
+    const heroSrc = assetUrl(WORK.heroImage || WORK.cover);
     const creditsHtml = (WORK.credits || []).length
       ? `<div class="hero-credits">
           ${WORK.credits.map((c) => `${esc(t(c.role))}: <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.name)} ↗</a>`).join(" · ")}
@@ -1105,7 +1124,7 @@
             ${reg.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame ${aspectClass}">
-                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="thumb-cap">
                   <span>${esc(img.displayLabel)}</span>
@@ -1121,7 +1140,7 @@
             ${regLineup.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame">
-                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="thumb-cap">
                   <span>${esc(img.displayLabel)}</span>
@@ -1133,7 +1152,7 @@
             ${regRest.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame">
-                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="thumb-cap">
                   <span>${esc(img.displayLabel)}</span>
@@ -1188,7 +1207,7 @@
             ${reg.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame ${aspectClass}">
-                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="thumb-cap">
                   <span>${esc(img.displayLabel)}</span>
@@ -1207,8 +1226,8 @@
                   <span style="font-size:0.9rem;font-weight:500;">${esc(t(v.label))}</span>
                 </div>
                 <div class="embed-frame">
-                  <video autoplay loop muted controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;">
-                    <source src="${esc(v.mp4)}" type="video/mp4" />
+                  <video autoplay loop muted controls playsinline preload="metadata" ${v.poster ? `poster="${esc(assetUrl(v.poster))}"` : ""} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;">
+                    <source src="${esc(assetUrl(v.mp4))}" type="video/mp4" />
                   </video>
                 </div>
               </div>` : `
@@ -1254,7 +1273,7 @@
             ${reg.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame ${aspectClass}">
-                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="thumb-cap">
                   <span>${esc(img.displayLabel)}</span>
@@ -1350,7 +1369,7 @@
             ${regLoc.map((img) => `
               <figure class="thumb-card" data-lb-idx="${img.lbIdx}">
                 <div class="thumb-frame">
-                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" />
+                  <img src="${esc(img.src)}" alt="${esc(img.displayLabel)}" class="thumb-img" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="thumb-cap">
                   <span>${esc(img.displayLabel)}</span>
@@ -1380,7 +1399,7 @@
     root.innerHTML = `
       <section class="hero-banner">
         <div class="hero-stage">
-          <img src="${esc(heroSrc)}" alt="${esc(t(WORK.title))}" class="hero-bg" />
+          <img src="${esc(heroSrc)}" alt="${esc(t(WORK.title))}" class="hero-bg" fetchpriority="high" decoding="async" />
           <div class="hero-scrim"></div>
           <div class="container hero-content">
             <div class="hero-grid">
@@ -1411,12 +1430,12 @@
         ${sectionsHtml}
 
         <nav class="work-pager" aria-label="Adjacent Works">
-          <a href="work.html?id=${encodeURIComponent(prevWork.id)}" class="pager-link">
+          <a href="${workHref(prevWork.id)}" class="pager-link">
             <span class="mono" style="font-size:0.7rem;color:var(--site-ink-dim);text-transform:uppercase;">← ${esc(ui("work_prev"))}</span>
             <span style="font-weight:600;">${esc(t(prevWork.title))}</span>
           </a>
-          <a href="index.html#sec-works" class="btn btn-ghost">${esc(ui("work_back"))}</a>
-          <a href="work.html?id=${encodeURIComponent(nextWork.id)}" class="pager-link pager-link--next">
+          <a href="${BASE}index.html#sec-works" class="btn btn-ghost">${esc(ui("work_back"))}</a>
+          <a href="${workHref(nextWork.id)}" class="pager-link pager-link--next">
             <span class="mono" style="font-size:0.7rem;color:var(--site-ink-dim);text-transform:uppercase;">${esc(ui("work_next"))} →</span>
             <span style="font-weight:600;">${esc(t(nextWork.title))}</span>
           </a>
@@ -1425,6 +1444,12 @@
     `;
 
     // Mount Interactive Widgets
+    const resolvePairs = (pairs) => (pairs || []).map((p) => ({
+      ...p,
+      left: assetUrl(p.left),
+      right: assetUrl(p.right)
+    }));
+
     chapters.forEach((ch) => {
       if (ch.type === "compare" && ch.compare) {
         const el = document.getElementById(`mount-compare-${ch.id}`);
@@ -1432,7 +1457,7 @@
           renderDragSlider(el, {
             leftLabel: t(ch.compare.leftLabel),
             rightLabel: t(ch.compare.rightLabel),
-            pairs: ch.compare.pairs
+            pairs: resolvePairs(ch.compare.pairs)
           });
         }
       }
@@ -1442,13 +1467,13 @@
           renderDragSlider(el, {
             leftLabel: t(ch.location.compare.leftLabel),
             rightLabel: t(ch.location.compare.rightLabel),
-            pairs: ch.location.compare.pairs
+            pairs: resolvePairs(ch.location.compare.pairs)
           });
         }
       }
       if (ch.type === "sku" && ch.colorways) {
         const el = document.getElementById(`mount-sku-${ch.id}`);
-        if (el) renderSkuConfigurator(el, ch.colorways);
+        if (el) renderSkuConfigurator(el, ch.colorways.map((c) => ({ ...c, src: assetUrl(c.src) })));
       }
     });
 
@@ -1467,7 +1492,7 @@
   async function init() {
     DATA = await loadData();
     const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
+    const id = window.WORK_ID || params.get("id");
     WORK = DATA.works.find((w) => w.id === id && w.status === "ready")
       || DATA.works.find((w) => w.status === "ready");
 
@@ -1478,7 +1503,7 @@
       document.getElementById("work-root").innerHTML = `
         <div class="container" style="padding:120px 20px;text-align:center;">
           <p>${esc(ui("work_not_found"))}</p>
-          <a href="index.html" class="btn btn-primary" style="margin-top:16px;">${esc(ui("work_back"))}</a>
+          <a href="${BASE}index.html" class="btn btn-primary" style="margin-top:16px;">${esc(ui("work_back"))}</a>
         </div>`;
       return;
     }

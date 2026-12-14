@@ -1,6 +1,12 @@
 # Raw rescued Base64 HTML imports (already extracted to assets/works/*/web/)
 imports/
 
+# Internal workspace docs, audit reports & local dev scripts (never deploy publicly)
+GEMINI.md
+WEBSITE_SPEC.md
+preview.ps1
+*audit*.md
+
 # OS & editor junk
 .DS_Store
 Thumbs.db
