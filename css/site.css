@@ -2518,13 +2518,20 @@ button {
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  border: 1px solid var(--site-border);
-  background: var(--site-surface);
-  color: var(--site-ink-muted);
+  border: 1px solid var(--site-accent);
+  background: transparent;
+  color: var(--site-accent);
+  opacity: 0.78;
   transition: all 160ms ease;
 }
 
+.angle-btn:hover {
+  opacity: 1;
+  background: var(--site-accent-soft);
+}
+
 .angle-btn.is-active {
+  opacity: 1;
   background: var(--site-accent);
   border-color: var(--site-accent);
   color: var(--site-accent-ink);
