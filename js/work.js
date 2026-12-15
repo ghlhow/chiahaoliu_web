@@ -1390,8 +1390,16 @@
         </section>`;
     }).join("");
 
-    // Prev / Next Ready Works
-    const readyWorks = DATA.works.filter((w) => w.status === "ready");
+    // Prev / Next Ready Works — ordered to match Homepage 5-category order (including Materials)
+    const catOrder = (DATA.categories || []).map((c) => c.id);
+    const readyWorks = DATA.works
+      .filter((w) => w.status === "ready")
+      .sort((a, b) => {
+        const ca = catOrder.indexOf(a.category);
+        const cb = catOrder.indexOf(b.category);
+        if (ca !== cb) return (ca === -1 ? 99 : ca) - (cb === -1 ? 99 : cb);
+        return 0;
+      });
     const curIdx = readyWorks.findIndex((w) => w.id === WORK.id);
     const prevWork = readyWorks[(curIdx - 1 + readyWorks.length) % readyWorks.length];
     const nextWork = readyWorks[(curIdx + 1) % readyWorks.length];
@@ -1482,6 +1490,21 @@
       card.addEventListener("click", () => {
         Lightbox.open(allLightboxItems, Number(card.dataset.lbIdx));
       });
+    });
+
+    // Smooth fade-in for lazy-loaded gallery images (replaces harsh black box flash)
+    root.querySelectorAll(".thumb-img").forEach((img) => {
+      const markLoaded = () => {
+        img.classList.add("is-loaded");
+        const frame = img.closest(".thumb-frame");
+        if (frame) frame.classList.add("is-loaded");
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        img.addEventListener("load", markLoaded, { once: true });
+        img.addEventListener("error", markLoaded, { once: true });
+      }
     });
 
     // Scroll-Spy

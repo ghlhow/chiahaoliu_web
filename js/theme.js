@@ -88,6 +88,40 @@
       });
     });
 
+    // Keep Works / Contact active underline synced on homepage scroll & click
+    if (active === "home") {
+      const worksLink = mount.querySelector('.nav-links a[href*="#sec-works"]');
+      const contactLink = mount.querySelector('.nav-links a[href*="#sec-contact"]');
+      const contactSec = document.getElementById("sec-contact");
+
+      const setHomeNav = (which) => {
+        if (worksLink) worksLink.classList.toggle("is-active", which === "works");
+        if (contactLink) contactLink.classList.toggle("is-active", which === "contact");
+      };
+
+      const syncHomeNav = () => {
+        if (window.location.hash === "#sec-contact") {
+          setHomeNav("contact");
+          return;
+        }
+        if (contactSec) {
+          const rect = contactSec.getBoundingClientRect();
+          const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+          if (rect.top <= window.innerHeight * 0.45 || nearBottom) {
+            setHomeNav("contact");
+            return;
+          }
+        }
+        setHomeNav("works");
+      };
+
+      if (contactLink) contactLink.addEventListener("click", () => setHomeNav("contact"));
+      if (worksLink) worksLink.addEventListener("click", () => setHomeNav("works"));
+      window.addEventListener("hashchange", syncHomeNav);
+      window.addEventListener("scroll", syncHomeNav, { passive: true });
+      syncHomeNav();
+    }
+
     window.SiteI18n.applyStatic(mount);
   }
 
