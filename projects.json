@@ -198,6 +198,18 @@
             {
               "src": "assets/works/rome-3d-reconstruction/web/colosseum_03_plaza_3d.jpg",
               "label": { "en": "Southwest Plaza View Toward the Arch of Constantine", "zh": "西南廣場視角與遠景君士坦丁凱旋門" }
+            },
+            {
+              "src": "assets/works/rome-3d-reconstruction/web/colosseum_wire_01_aerial.jpg",
+              "label": { "en": "Maya Wireframe — Full Elliptical Structure & Velarium Canopy", "zh": "Maya 模型線框 — 完整橢圓主體結構與頂部遮陽帆篷（Velarium）" }
+            },
+            {
+              "src": "assets/works/rome-3d-reconstruction/web/colosseum_wire_02_elevation.jpg",
+              "label": { "en": "Maya Wireframe — Exterior Elevation & Modular Arcade Bays", "zh": "Maya 模型線框 — 完整外牆立面與模組化拱廊結構" }
+            },
+            {
+              "src": "assets/works/rome-3d-reconstruction/web/colosseum_wire_03_closeup.jpg",
+              "label": { "en": "Maya Wireframe — Facade Close-Up, Imperial Portico & Upper Shields", "zh": "Maya 模型線框 — 外牆近景、帝國入口門廊與頂層盾飾細節" }
             }
           ]
         }
@@ -369,8 +381,8 @@
       "tier": "flagship",
       "category": "environments",
       "track": "studio",
-      "cover": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
-      "heroImage": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
+      "cover": "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_3d.jpg",
+      "heroImage": "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_3d.jpg",
       "title": {
         "en": "Pompeii — 3D Historical Reconstruction",
         "zh": "龐貝（Pompeii）— 3D 歷史重建"
@@ -449,39 +461,58 @@
             "en": "Raw In-App Captures: All 3D reconstruction images are captured directly from the Portyl app (Unity) with no AI or external post-processing. Team & Studio Attribution: On-site archaeological 3D scans were provided by Histoury Inc. (https://histoury.com/). Human character models were created by teammates.",
             "zh": "實機直出聲明：所有 3D 重建畫面皆為 Portyl App（Unity）內直接擷取，未經任何 AI 或外部後製修飾。團隊與素材說明：現場考古實景 3D 掃描（3D Scan）由 Histoury Inc.（https://histoury.com/）提供；畫面中之人物角色模型由團隊成員製作。"
           },
+          "video": {
+            "youtubeId": "Pwm8PODdq9E",
+            "url": "https://youtu.be/Pwm8PODdq9E",
+            "autoplay": true,
+            "loop": true,
+            "label": {
+              "en": "Large Theater of Pompeii — Real-Time AR Walkthrough (4K Raw In-App Capture)",
+              "zh": "龐貝大劇院 — 實機即時 AR 漫遊展示（4K App 原生直出）"
+            }
+          },
           "compare": {
             "leftLabel": { "en": "Ruins / Scan", "zh": "遺址掃描" },
             "rightLabel": { "en": "3D Reconstruction", "zh": "3D 即時重建" },
             "pairs": [
               {
-                "label": { "en": "01 Cavea, Orchestra & Velarium Overview", "zh": "01 半圓形觀眾席、樂池與遮陽布幕全景" },
-                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_ruins.jpg",
-                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg"
+                "label": { "en": "01 Scaenae Frons Stage Front & Marble Orchestra", "zh": "01 舞台背景牆（Scaenae Frons）正面與大理石樂池" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_3d.jpg"
               },
               {
-                "label": { "en": "02 East Stage & Monumental Scaenae Frons", "zh": "02 東側舞台與雙層大理石列柱背景牆" },
-                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_02_stage_east_ruins.jpg",
-                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_02_stage_east_3d.jpg"
+                "label": { "en": "02 West Cavea, Velarium Awning & Stage", "zh": "02 西側觀眾席（Cavea）、遮陽布幕與舞台立面" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_02_cavea_west_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_02_cavea_west_3d.jpg"
               },
               {
-                "label": { "en": "03 West Stage, Scaenae Frons & Parodos", "zh": "03 西側舞台背景牆與拱門通道（Parodos）" },
-                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_03_stage_west_ruins.jpg",
-                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_03_stage_west_3d.jpg"
+                "label": { "en": "03 Orchestra, Stage Facade & East Cavea", "zh": "03 大理石樂池、舞台列柱與東側觀眾席全景" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_03_orchestra_east_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_03_orchestra_east_3d.jpg"
+              },
+              {
+                "label": { "en": "04 East Cavea Seating, Parodos Arch & Stage", "zh": "04 東側階梯觀眾席、拱門通道（Parodos）與舞台" },
+                "left": "assets/works/pompeii-3d-reconstruction/web/theatre_04_cavea_east_ruins.jpg",
+                "right": "assets/works/pompeii-3d-reconstruction/web/theatre_04_cavea_east_3d.jpg"
               }
             ]
           },
           "gallery": [
             {
-              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
-              "label": { "en": "Cavea, Marble Orchestra & Velarium Awning (Raw Unity Capture)", "zh": "半圓形觀眾席、大理石樂池與遮陽布幕（Unity 實機直出）" }
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_3d.jpg",
+              "label": { "en": "Scaenae Frons Stage Front & Marble Orchestra (Raw Unity Capture)", "zh": "舞台背景牆正面與大理石樂池（Unity 實機直出）" }
             },
             {
-              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_02_stage_east_3d.jpg",
-              "label": { "en": "East Stage & Monumental Scaenae Frons", "zh": "東側舞台與雙層大理石列柱背景牆" }
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_02_cavea_west_3d.jpg",
+              "label": { "en": "West Cavea, Overhead Velarium Awning & Stage", "zh": "西側觀眾席、頂部遮陽布幕與舞台" }
             },
             {
-              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_03_stage_west_3d.jpg",
-              "label": { "en": "West Stage, Columned Facade & Parodos Entrance", "zh": "西側舞台列柱立面與拱門通道" }
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_03_orchestra_east_3d.jpg",
+              "label": { "en": "Marble-Paved Orchestra, Stage Facade & East Cavea", "zh": "大理石拼花樂池、舞台列柱立面與東側觀眾席" }
+            },
+            {
+              "src": "assets/works/pompeii-3d-reconstruction/web/theatre_04_cavea_east_3d.jpg",
+              "label": { "en": "East Cavea Tiered Seating & Parodos Archway", "zh": "東側階梯觀眾席與拱門通道" }
             }
           ]
         }

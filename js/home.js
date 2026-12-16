@@ -40,8 +40,8 @@
       title: { en: "Pompeii · Large Theatre (Teatro Grande)", zh: "龐貝 · 大劇院（Teatro Grande）" },
       leftLabel: { en: "3D Reconstruction (Unity)", zh: "3D 即時重建（Unity）" },
       rightLabel: { en: "Ruins / Archaeological Scan", zh: "考古遺址掃描" },
-      left: "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_3d.jpg",
-      right: "assets/works/pompeii-3d-reconstruction/web/theatre_01_cavea_ruins.jpg"
+      left: "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_3d.jpg",
+      right: "assets/works/pompeii-3d-reconstruction/web/theatre_01_stage_front_ruins.jpg"
     },
     {
       id: "espresso-machine",
